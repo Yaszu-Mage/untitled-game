@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://owo31yu4cmuo"]
+
+[ext_resource type="Texture2D" uid="uid://da8wtlcf605pj" path="res://assets/barouter.png" id="1_x4jx1"]
+[ext_resource type="Texture2D" uid="uid://mihvcivhlvsd" path="res://assets/barinner.png" id="2_yev5y"]
+
+[node name="UI" type="Control" unique_id=102047385]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bottomLeft" type="MarginContainer" parent="." unique_id=1245621673]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="progressbar" type="TextureProgressBar" parent="bottomLeft" unique_id=1312510061]
+texture_filter = 1
+custom_minimum_size = Vector2(256, 128)
+layout_mode = 2
+value = 100.0
+nine_patch_stretch = true
+texture_over = ExtResource("1_x4jx1")
+texture_progress = ExtResource("2_yev5y")
