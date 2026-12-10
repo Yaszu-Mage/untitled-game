@@ -3,6 +3,22 @@
 [ext_resource type="Texture2D" uid="uid://da8wtlcf605pj" path="res://assets/barouter.png" id="1_x4jx1"]
 [ext_resource type="Script" uid="uid://dwyiqwfcdxugi" path="res://scripts/ui.gd" id="1_yev5y"]
 [ext_resource type="Texture2D" uid="uid://mihvcivhlvsd" path="res://assets/barinner.png" id="2_yev5y"]
+[ext_resource type="Texture2D" uid="uid://chre11s46gw25" path="res://assets/meursault.webp" id="4_gdt2y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhqgy"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.43529412)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_detail = 20
+shadow_size = 2
+shadow_offset = Vector2(10, 10)
 
 [node name="UI" type="Control" unique_id=102047385]
 layout_mode = 3
@@ -34,3 +50,50 @@ value = 100.0
 nine_patch_stretch = true
 texture_over = ExtResource("1_x4jx1")
 texture_progress = ExtResource("2_yev5y")
+
+[node name="middle" type="MarginContainer" parent="." unique_id=1240207596]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Portrait" type="TextureRect" parent="middle" unique_id=1694949512]
+custom_maximum_size = Vector2(200, 324.935)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 65)
+texture = ExtResource("4_gdt2y")
+stretch_mode = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="middle" unique_id=2134063776]
+custom_minimum_size = Vector2(512, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_qhqgy")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="middle/PanelContainer" unique_id=1569589312]
+layout_mode = 2
+
+[node name="Name" type="RichTextLabel" parent="middle/PanelContainer/HBoxContainer" unique_id=2034003665]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "Meursault"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="middle/PanelContainer/HBoxContainer" unique_id=1213540168]
+custom_minimum_size = Vector2(0, 98)
+layout_mode = 2
+text = "I look up, the sun is shining the same way it did the day I killed mother. Existence is unbearably discomforting. Freedom terrifying, definitions arbitrary and fragile."

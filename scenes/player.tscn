@@ -54,6 +54,14 @@ texture_filter = 2
 material = SubResource("StandardMaterial3D_ekif8")
 size = Vector2(0.5, 0.5)
 
+[sub_resource type="Curve" id="Curve_dqkch"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_qhqgy"]
+offsets = PackedFloat32Array(0, 0.6755555, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
 [node name="Player" type="CharacterBody3D" unique_id=311134080]
 script = ExtResource("1_3vyb7")
 
@@ -80,3 +88,10 @@ one_shot = true
 explosiveness = 0.85
 process_material = SubResource("ParticleProcessMaterial_ryagu")
 draw_pass_1 = SubResource("PlaneMesh_mwhv0")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=453759439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8051051, 0)
+custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
+lifetime = 2.0
+width_curve = SubResource("Curve_dqkch")
+color_gradient = SubResource("Gradient_qhqgy")
