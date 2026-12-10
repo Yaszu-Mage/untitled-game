@@ -2,10 +2,57 @@
 
 [ext_resource type="Script" uid="uid://b42naa7u3iamu" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="PackedScene" uid="uid://owo31yu4cmuo" path="res://scenes/ui.tscn" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://n3hios55o1wb" path="res://assets/cloud.png" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+
+[sub_resource type="Curve" id="Curve_xtgfs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4892473, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_g2els"]
+curve = SubResource("Curve_xtgfs")
+
+[sub_resource type="Curve" id="Curve_qhqgy"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.44623658, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ne18p"]
+curve = SubResource("Curve_qhqgy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ryagu"]
+lifetime_randomness = 0.2
+particle_flag_rotate_y = true
+emission_shape = 2
+emission_sphere_radius = 1.0
+spread = 180.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 430.23996
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 0.85400015
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = 2.9999776
+gravity = Vector3(0, 4, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 28.049997
+scale_min = 0.5
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_ne18p")
+alpha_curve = SubResource("CurveTexture_g2els")
+collision_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ekif8"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("3_qhqgy")
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mwhv0"]
+material = SubResource("StandardMaterial3D_ekif8")
+size = Vector2(0.5, 0.5)
 
 [node name="Player" type="CharacterBody3D" unique_id=311134080]
 script = ExtResource("1_3vyb7")
@@ -26,3 +73,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.196839, 4.6434045)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1646394637]
 mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=251892475]
+emitting = false
+one_shot = true
+explosiveness = 0.85
+process_material = SubResource("ParticleProcessMaterial_ryagu")
+draw_pass_1 = SubResource("PlaneMesh_mwhv0")

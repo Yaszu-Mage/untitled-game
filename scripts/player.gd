@@ -16,6 +16,7 @@ const SPEED = 5.0
 
 const JUMP_VELOCITY = 4.5
 const MAX_STAMINA = 100
+const MAX_JUMPS = 2
 #Variables
 #When sprinting move 1.3 times faster
 var SPRINT_BOOST = 1.3
@@ -23,6 +24,7 @@ var SPRINT_BOOST = 1.3
 #Logic Holders
 @export var canSprint = true
 @export var isSprinting = false
+var jumpCount = 0
 #Sprint Cooldown in seconds
 var sprintCooldown = 1.5
 
@@ -33,12 +35,15 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor() and not is_on_wall_only():
 		velocity += get_gravity() * delta
+
 	if canSprint and !isSprinting:
 		stamina = clampf(stamina + 0.5, 0, 100)
 		Global.staminaChanged.emit(stamina)
 	if !notAtLimit():
 		isSprinting = false
 		setSprintTimer()
+	if is_on_floor():
+		jumpCount = 0
 	# Handle jump.
 	if Input.is_action_pressed("sprint") and canSprint and notAtLimit():
 		isSprinting = true
@@ -50,15 +55,19 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_released("sprint"):
 		isSprinting = false
 		setSprintTimer()
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("ui_accept") and jumpCount <= MAX_JUMPS:
 		velocity.y = JUMP_VELOCITY
+		jumpCount += 1
+		if jumpCount >= 1 and !is_on_floor():
+			print("ran")
+			$GPUParticles3D.emitting = true
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (cameraPivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if is_on_wall_only():
 		#wall run
-		velocity += get_wall_normal() * 2 + ((get_gravity() * delta) / 2) * direction.x
+		velocity += get_wall_normal() * 2 + ((get_gravity() * delta) / 1.2) * direction.x
 		print(velocity)
 	var SPRINT_MULTIPLIER = 1
 	if isSprinting:
