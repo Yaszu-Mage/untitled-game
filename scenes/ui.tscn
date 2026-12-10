@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://owo31yu4cmuo"]
 
 [ext_resource type="Texture2D" uid="uid://da8wtlcf605pj" path="res://assets/barouter.png" id="1_x4jx1"]
+[ext_resource type="Script" uid="uid://dwyiqwfcdxugi" path="res://scripts/ui.gd" id="1_yev5y"]
 [ext_resource type="Texture2D" uid="uid://mihvcivhlvsd" path="res://assets/barinner.png" id="2_yev5y"]
 
 [node name="UI" type="Control" unique_id=102047385]
@@ -10,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_yev5y")
 
 [node name="bottomLeft" type="MarginContainer" parent="." unique_id=1245621673]
 layout_mode = 1

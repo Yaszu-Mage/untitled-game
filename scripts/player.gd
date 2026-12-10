@@ -13,12 +13,18 @@ extends CharacterBody3D
 #Constants
 @export var tilt_limit = deg_to_rad(75)
 const SPEED = 5.0
+
 const JUMP_VELOCITY = 4.5
 const MAX_STAMINA = 100
 #Variables
-@export var stamina = 100 
+#When sprinting move 1.3 times faster
+var SPRINT_BOOST = 1.3
+@export var stamina = 100
 #Logic Holders
 @export var canSprint = true
+@export var isSprinting = false
+#Sprint Cooldown in seconds
+var sprintCooldown = 1.5
 
 func _ready(): 
 	springArm.add_excluded_object(get_rid())
@@ -28,18 +34,35 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
+	if canSprint and !isSprinting:
+		print("Regen")
+		stamina = clampf(stamina + 0.5, 0, 100)
+		Global.staminaChanged.emit(stamina)
+	if !notAtLimit():
+		isSprinting = false
+		setSprintTimer()
 	# Handle jump.
+	if Input.is_action_pressed("sprint") and canSprint and notAtLimit():
+		isSprinting = true
+		stamina = clampf(stamina -1,0,100)
+		if stamina <= 0:
+			setSprintTimer()
+		Global.staminaChanged.emit(stamina)
+	if Input.is_action_just_released("sprint"):
+		isSprinting = false
+		setSprintTimer()
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (cameraPivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var SPRINT_MULTIPLIER = 1
+	if isSprinting:
+		SPRINT_MULTIPLIER = SPRINT_BOOST
 	if direction and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity.x = direction.x * SPEED * SPRINT_MULTIPLIER
+		velocity.z = direction.z * SPEED * SPRINT_MULTIPLIER
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
@@ -61,6 +84,10 @@ func _input(event: InputEvent) -> void:
 		cameraPivot.rotation.x -= event.screen_relative.y * sense
 		cameraPivot.rotation.x = clampf(cameraPivot.rotation.x, -tilt_limit, tilt_limit)
 		cameraPivot.rotation.y += -event.screen_relative.x * sense
-	if event.is_action_pressed("sprint") and canSprint and notAtLimit():
-		#okay now lets set a timer
-		pass
+
+
+
+func setSprintTimer():
+	canSprint = false
+	await get_tree().create_timer(sprintCooldown).timeout
+	canSprint = true
