@@ -29,13 +29,11 @@ var sprintCooldown = 1.5
 func _ready(): 
 	springArm.add_excluded_object(get_rid())
 
-
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
-	if not is_on_floor():
+	if not is_on_floor() and not is_on_wall_only():
 		velocity += get_gravity() * delta
 	if canSprint and !isSprinting:
-		print("Regen")
 		stamina = clampf(stamina + 0.5, 0, 100)
 		Global.staminaChanged.emit(stamina)
 	if !notAtLimit():
@@ -48,6 +46,7 @@ func _physics_process(delta: float) -> void:
 		if stamina <= 0:
 			setSprintTimer()
 		Global.staminaChanged.emit(stamina)
+
 	if Input.is_action_just_released("sprint"):
 		isSprinting = false
 		setSprintTimer()
@@ -57,6 +56,10 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (cameraPivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if is_on_wall_only():
+		#wall run
+		velocity += get_wall_normal() * 2 + ((get_gravity() * delta) / 2) * direction.x
+		print(velocity)
 	var SPRINT_MULTIPLIER = 1
 	if isSprinting:
 		SPRINT_MULTIPLIER = SPRINT_BOOST
@@ -66,7 +69,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-
 	move_and_slide()
 
 func notAtLimit() -> bool:
@@ -84,8 +86,6 @@ func _input(event: InputEvent) -> void:
 		cameraPivot.rotation.x -= event.screen_relative.y * sense
 		cameraPivot.rotation.x = clampf(cameraPivot.rotation.x, -tilt_limit, tilt_limit)
 		cameraPivot.rotation.y += -event.screen_relative.x * sense
-
-
 
 func setSprintTimer():
 	canSprint = false

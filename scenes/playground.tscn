@@ -29,6 +29,12 @@ shader_parameter/colorB = Color(0.25, 0.25, 0.25, 1)
 material = SubResource("ShaderMaterial_57qmd")
 size = Vector2(45, 45)
 
+[sub_resource type="BoxMesh" id="BoxMesh_ryagu"]
+size = Vector3(9.789917, 5.253418, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mwhv0"]
+size = Vector3(9.789185, 5.2822266, 1)
+
 [node name="playground" type="Node3D" unique_id=1284811362]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=949727636]
@@ -51,3 +57,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8289788, 0)
 
 [node name="world" type="Node" parent="." unique_id=1428524213]
 script = ExtResource("3_q8s1k")
+
+[node name="wall" type="StaticBody3D" parent="." unique_id=244082940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36523867, -9.068598)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wall" unique_id=2086506655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3949585, 2.126709, 0)
+mesh = SubResource("BoxMesh_ryagu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall" unique_id=1631892195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3945923, 2.1411133, 0)
+shape = SubResource("BoxShape3D_mwhv0")
