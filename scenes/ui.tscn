@@ -52,6 +52,7 @@ texture_over = ExtResource("1_x4jx1")
 texture_progress = ExtResource("2_yev5y")
 
 [node name="middle" type="MarginContainer" parent="." unique_id=1240207596]
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
