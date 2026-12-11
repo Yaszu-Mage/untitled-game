@@ -11,12 +11,14 @@ extends CharacterBody3D
 
 
 #Constants
-@export var tilt_limit = deg_to_rad(75)
+@export var tilt_limit = deg_to_rad(45)
 const SPEED = 5.0
 
 const JUMP_VELOCITY = 4.5
 const MAX_STAMINA = 100
 const MAX_JUMPS = 2
+const WALL_RUNTIME = 1.5
+const WALL_GRAVITY = 3.0
 #Variables
 #When sprinting move 1.3 times faster
 var SPRINT_BOOST = 1.3
@@ -24,6 +26,12 @@ var SPRINT_BOOST = 1.3
 #Logic Holders
 @export var canSprint = true
 @export var isSprinting = false
+var isWallRunning := false
+var wallRunTime := 0.0
+var wallJunmpLock := 0.0
+var wallNormal := Vector3.ZERO
+var wallDirection := Vector3.ZERO
+var lastWallNormal := Vector3.ZERO
 var jumpCount = 0
 #Sprint Cooldown in seconds
 var sprintCooldown = 1.5
@@ -104,31 +112,30 @@ const ANIMS = ["forward","forwardRight","Right","awayRight","away","awayLeft","L
 const MOVE_THRESHOLD = 0.1
 const FLICKING = 5.0
 var dirIndex := 0
+const TURN_SPEED = 6.0
+var facingYaw := 0.0
 @onready var sprite: AnimatedSprite3D = $sprite
 
 func updateAnimation() -> void:
 	var move := Vector3(velocity.x, 0, velocity.z)
-	var camYaw
 	var prefix := "idle_"
-	
-	if move.length() < MOVE_THRESHOLD:
-		dirIndex = 0
-	else:
+
+	if move.length() >= MOVE_THRESHOLD:
 		prefix = "walk_"
-		var local := move.rotated(Vector3.UP, -cameraPivot.global_rotation.y)
-		var angle := rad_to_deg(atan2(local.x,-local.z))
-		var diff := wrapf(angle - dirIndex * 45.0, -180.0,180)
-		if absf(diff) > 22.5 + FLICKING:
-			dirIndex = posmod(roundi(angle/45),8)
-	var anim : String = prefix + ANIMS[dirIndex]
+		facingYaw = atan2(-move.x, -move.z)
+	var angle := rad_to_deg(wrapf(cameraPivot.global_rotation.y - facingYaw, -PI, PI))
+	var diff := wrapf(angle - dirIndex * 45.0, -180.0, 180.0)
+	if absf(diff) > 22.5 + FLICKING:
+		dirIndex = posmod(roundi(angle / 45.0), 8)
+	var anim: String = prefix + ANIMS[dirIndex]
 	if sprite.animation == anim and sprite.is_playing():
 		return
-	var keepStep := prefix == "walk_" and String(sprite.animation).begins_with("walk_")
+	var keepFrame := String(sprite.animation).begins_with(prefix)
 	var frame := sprite.frame
 	var progress := sprite.frame_progress
 	sprite.play(anim)
-	if keepStep:
-		sprite.set_frame_and_progress(frame,progress)
+	if keepFrame:
+		sprite.set_frame_and_progress(frame, progress)
 	
 
 
