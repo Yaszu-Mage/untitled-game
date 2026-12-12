@@ -6,12 +6,12 @@ extends CharacterBody3D
 @onready var springArm := $cambod/SpringArm3D as SpringArm3D
 @onready var mesh := $MeshInstance3D as MeshInstance3D
 @onready var collisionShape := $CollisionShape3D as CollisionShape3D
-@export_range(0.0,1) var sense = 0.01
+@export_range(0.0,1) var sense = 0.009
 
 
 
 #Constants
-@export var tilt_limit = deg_to_rad(45)
+@export var tilt_limit = deg_to_rad(25)
 const SPEED = 5.0
 
 const JUMP_VELOCITY = 4.5
@@ -38,13 +38,12 @@ var sprintCooldown = 1.5
 
 func _ready(): 
 	springArm.add_excluded_object(get_rid())
+	Global.cameraPivot = cameraPivot
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
-	print(cameraPivot.transform.basis)
 	if not is_on_floor() and not is_on_wall_only():
 		velocity += get_gravity() * delta
-
 	if canSprint and !isSprinting:
 		stamina = clampf(stamina + 0.5, 0, 100)
 		Global.staminaChanged.emit(stamina)
@@ -74,7 +73,6 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (Basis(Vector3.UP, cameraPivot.rotation.y) * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
 	if is_on_wall_only():
 		#wall run
 		velocity += get_wall_normal() * 2 + ((get_gravity() * delta) / 1.2) * direction.x
