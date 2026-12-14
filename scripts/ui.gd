@@ -6,3 +6,9 @@ func _ready() -> void:
 	
 func updateBar(stamina):
 	staminaBar.value = stamina
+@onready var rich_text_label: RichTextLabel = $middle/PanelContainer/HBoxContainer/RichTextLabel
+
+
+func getText() -> String:
+	var text = rich_text_label.text
+	return text
