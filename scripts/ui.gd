@@ -9,6 +9,5 @@ func updateBar(stamina):
 @onready var rich_text_label: RichTextLabel = $middle/PanelContainer/HBoxContainer/RichTextLabel
 
 
-func getText() -> String:
-	var text = rich_text_label.text
-	return text
+func saySomething():
+	pass
