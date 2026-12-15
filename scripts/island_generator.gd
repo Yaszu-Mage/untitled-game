@@ -40,4 +40,4 @@ func gen():
 			vtx.call(x + 1, z); vtx.call(x + 1, z + 1); vtx.call(x, z + 1)
 	st.generate_normals()
 	mesh = st.commit()
-	self.global_position = Vector3(0,10,0)
+	self.global_position = Vector3(0,-5,0)

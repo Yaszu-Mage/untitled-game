@@ -42,7 +42,6 @@ func _ready():
 	Global.cameraPivot = cameraPivot
 
 func _physics_process(delta: float) -> void:
-	$water.global_position = Vector3(water.global_position.x,-0.2,water.global_position.z)
 	# Add the gravity.
 	if not is_on_floor() and not is_on_wall_only():
 		velocity += get_gravity() * delta
