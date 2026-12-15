@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ber64kase305o" path="res://scenes/player.tscn" id="2_kddj0"]
 [ext_resource type="Script" uid="uid://c4apf0u0mltnt" path="res://scenes/world.gd" id="3_q8s1k"]
 [ext_resource type="PackedScene" uid="uid://b04kt1vggsd03" path="res://scenes/npc.tscn" id="4_q8s1k"]
+[ext_resource type="Script" uid="uid://qo7a2tbi5chh" path="res://scripts/island_generator.gd" id="5_mm0a5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kddj0"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -39,6 +40,8 @@ size = Vector3(9.789917, 5.253418, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mwhv0"]
 size = Vector3(9.789185, 5.2822266, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o6wi6"]
 
 [node name="playground" type="Node3D" unique_id=1284811362]
 
@@ -79,3 +82,10 @@ shape = SubResource("BoxShape3D_mwhv0")
 
 [node name="npc" parent="." unique_id=825518922 instance=ExtResource("4_q8s1k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3179798, 2.29791)
+
+[node name="Island Generator" type="MeshInstance3D" parent="." unique_id=1240702615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.025929, 0, 0)
+mesh = SubResource("BoxMesh_o6wi6")
+script = ExtResource("5_mm0a5")
+size = 128
+seed = 0

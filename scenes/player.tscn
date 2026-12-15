@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://k0w7wxq0c6c2" path="res://assets/nova/rightWalk.png" id="7_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://ct1pkl37w6fot" path="res://assets/nova/upLeft.png" id="8_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://old05slkxek6" path="res://assets/nova/upRightWalk.png" id="11_3v2ag"]
+[ext_resource type="Shader" uid="uid://dbs1odcs0yrq3" path="res://scripts/player.gdshader" id="13_jej6c"]
+[ext_resource type="Material" uid="uid://cr547ajwnb8ts" path="res://assets/seaground.tres" id="14_f1ej7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
@@ -495,6 +497,43 @@ animations = [{
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_kddj0"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jej6c"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_f1ej7"]
+noise = SubResource("FastNoiseLite_jej6c")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o6wi6"]
+render_priority = 0
+shader = ExtResource("13_jej6c")
+shader_parameter/shallowColor = Color(0.25, 0.75, 0.8, 0.7)
+shader_parameter/deepColor = Color(0.05, 0.2, 0.4, 0.95)
+shader_parameter/depth_distance = 3.0
+shader_parameter/foamColor = Color(1, 1, 1, 1)
+shader_parameter/foamDistance = 0.6
+shader_parameter/foamCutoff = 0.5
+shader_parameter/noiseText = SubResource("NoiseTexture2D_f1ej7")
+shader_parameter/normalTex = SubResource("NoiseTexture2D_f1ej7")
+shader_parameter/scrolldirA = Vector2(0.03, 0.02)
+shader_parameter/scrolldirB = Vector2(-0.02, 0.035)
+shader_parameter/noiseScale = 0.15
+shader_parameter/waveHeight = 0.25
+shader_parameter/waveSpeed = 1.0
+shader_parameter/waveFreq = 1.5
+shader_parameter/refractionStrength = 0.03
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3v2ag"]
+material = SubResource("ShaderMaterial_o6wi6")
+size = Vector2(40, 40)
+subdivide_width = 10
+subdivide_depth = 10
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mm0a5"]
+material = ExtResource("14_f1ej7")
+size = Vector2(80, 80)
+subdivide_width = 10
+subdivide_depth = 10
+
 [node name="Player" type="CharacterBody3D" unique_id=311134080]
 script = ExtResource("1_3vyb7")
 
@@ -535,3 +574,11 @@ animation = &"idle_awayRight"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=514684450]
 visible = false
 mesh = SubResource("CapsuleMesh_kddj0")
+
+[node name="water" type="MeshInstance3D" parent="." unique_id=1224965715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0271204, 0)
+mesh = SubResource("PlaneMesh_3v2ag")
+
+[node name="water" type="MeshInstance3D" parent="water" unique_id=930701984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.649059, 0)
+mesh = SubResource("PlaneMesh_mm0a5")

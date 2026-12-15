@@ -35,12 +35,14 @@ var lastWallNormal := Vector3.ZERO
 var jumpCount = 0
 #Sprint Cooldown in seconds
 var sprintCooldown = 1.5
+@onready var water: MeshInstance3D = $water
 
 func _ready(): 
 	springArm.add_excluded_object(get_rid())
 	Global.cameraPivot = cameraPivot
 
 func _physics_process(delta: float) -> void:
+	$water.global_position = Vector3(water.global_position.x,-0.2,water.global_position.z)
 	# Add the gravity.
 	if not is_on_floor() and not is_on_wall_only():
 		velocity += get_gravity() * delta
@@ -63,11 +65,10 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_released("sprint"):
 		isSprinting = false
 		setSprintTimer()
-	if Input.is_action_just_pressed("ui_accept") and jumpCount <= MAX_JUMPS:
+	if Input.is_action_just_pressed("jump") and jumpCount <= MAX_JUMPS:
 		velocity.y = JUMP_VELOCITY
 		jumpCount += 1
 		if jumpCount >= 1 and !is_on_floor():
-			print("ran")
 			$GPUParticles3D.emitting = true
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -76,7 +77,6 @@ func _physics_process(delta: float) -> void:
 	if is_on_wall_only():
 		#wall run
 		velocity += get_wall_normal() * 2 + ((get_gravity() * delta) / 1.2) * direction.x
-		print(velocity)
 	var SPRINT_MULTIPLIER = 1
 	if isSprinting:
 		SPRINT_MULTIPLIER = SPRINT_BOOST
