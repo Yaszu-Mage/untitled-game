@@ -7,7 +7,6 @@ signal hideDialog
 var conversationActive : bool = false
 var names : Array = []
 var conversation : Array = []
-
 func _ready() -> void:
 	queueWords("fuh","Meursault")
 	queueWords("I look up, the sun is shining the same way it did the day I killed mother", "Meursault")
