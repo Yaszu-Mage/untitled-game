@@ -7,6 +7,7 @@ extends MeshInstance3D
 @export var sea_level := 0.2
 @export var falloff := 2.5
 @export var seed := randi()
+@onready var collision = $"../CollisionShape3D"
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	gen()
@@ -40,4 +41,6 @@ func gen():
 			vtx.call(x + 1, z); vtx.call(x + 1, z + 1); vtx.call(x, z + 1)
 	st.generate_normals()
 	mesh = st.commit()
+	var shape = mesh.create_trimesh_shape()
+	collision.shape = shape
 	self.global_position = Vector3(0,-5,0)
