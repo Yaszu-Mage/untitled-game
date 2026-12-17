@@ -19,3 +19,5 @@ https://yaszu-mage.github.io/untitled-game/
 ![alt text](<Screenshot 2026-12-17 142505.png>)
 Have fun!!!
 
+FYI for reviewer, this project is unfinished, I will be shipping weekly with major updates :D
+Also AI was lightly used for debugging the github actions that thing is evil :( otherwise no AI use
