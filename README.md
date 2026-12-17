@@ -6,9 +6,16 @@ Thank you @/bunnyguy for the Nova assets and constant support
 
 (Imma be so for real the visual style of this ysws is amazing)
 
+This project features: 
+    Dialog System
+    Wall Running
+    Double Jumping
+    NPC who walks around (they can't talk yet :( )
+    Water + Grass + Sand Shader
 Anyways to build you just need to export on Godot
 
 Otherwise there are demos for Windows and Linux within the github actions while the web build is accessible at
 https://yaszu-mage.github.io/untitled-game/
 ![alt text](<Screenshot 2026-12-17 142505.png>)
 Have fun!!!
+
