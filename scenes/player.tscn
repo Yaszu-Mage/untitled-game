@@ -546,6 +546,7 @@ visible = false
 mesh = SubResource("CapsuleMesh_kddj0")
 
 [node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=1161888660]
+visible = false
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_3v2ag")
 draw_pass_1 = SubResource("QuadMesh_jej6c")
