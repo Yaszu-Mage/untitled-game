@@ -25,3 +25,4 @@ Also AI was lightly used for debugging the github actions that thing is evil :( 
 PLEASE NOTE SOME OF THE LAPSES INCLUDE MATERIALS THAT HAVEN'T BEEN ADDED YET OR MODELS THAT I HAVEN'T ADDED YET
 
 TO MOVE ON THE BROWSER RELEASE PRESS ALT THEN USE WASD
+TO PROGRESS THROUGH DIALOG PRESS ENTER (you can spam it to get through it faster :D)
