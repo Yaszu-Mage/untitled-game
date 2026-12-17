@@ -1,2 +1,14 @@
 # untitled-game
 
+This project is a basic game written in GDScript where I am just having fun with it honestly. This project was created for Hackclub Voyage.
+
+Thank you @/bunnyguy for the Nova assets and constant support
+
+(Imma be so for real the visual style of this ysws is amazing)
+
+Anyways to build you just need to export on Godot
+
+Otherwise there are demos for Windows and Linux within the github actions while the web build is accessible at
+https://yaszu-mage.github.io/untitled-game/
+
+Have fun!!!
