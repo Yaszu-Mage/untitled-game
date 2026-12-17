@@ -7,8 +7,8 @@ uniform sampler2D seaGroundNormal : repeat_enable, filter_nearest;
 uniform sampler2D seaGroundORM : repeat_enable, filter_nearest;
 uniform float sandThreshold = 1.0f;
 const float maxSandThreshold = 1.0f + 0.2f;
-uniform float seaGroundThreshold =-4.0f;
-uniform vec2 UVSCALE = vec2(14);
+uniform float seaGroundThreshold =-8.0f;
+uniform vec2 UVSCALE = vec2(24);
 void vertex() {
 	// Called for every vertex the material is visible on.
 }
