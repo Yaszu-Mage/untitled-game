@@ -1,0 +1,273 @@
+{
+	"connections": [
+		{
+			"from": "cairo",
+			"from_port": 0,
+			"to": "mwf_mix_2",
+			"to_port": 0
+		},
+		{
+			"from": "mwf_mix_2",
+			"from_port": 0,
+			"to": "quantize_3",
+			"to_port": 0
+		},
+		{
+			"from": "wavelet_noise2",
+			"from_port": 0,
+			"to": "quantize_4",
+			"to_port": 0
+		},
+		{
+			"from": "quantize_4",
+			"from_port": 0,
+			"to": "mwf_mix_2",
+			"to_port": 5
+		},
+		{
+			"from": "quantize_3",
+			"from_port": 0,
+			"to": "colorize",
+			"to_port": 0
+		},
+		{
+			"from": "colorize",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "quantize_3",
+			"from_port": 0,
+			"to": "normal_map2",
+			"to_port": 0
+		},
+		{
+			"from": "normal_map2",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "emboss2",
+			"from_port": 0,
+			"to": "occlusion2",
+			"to_port": 0
+		},
+		{
+			"from": "quantize_3",
+			"from_port": 0,
+			"to": "emboss2",
+			"to_port": 0
+		},
+		{
+			"from": "occlusion2",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 5
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "@Node@912",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 1500.93041992188,
+				"y": -76.1213455200195
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.5,
+				"emission_energy": 1.0,
+				"flags_transparent": true,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 11,
+				"sss": 1.0
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "cairo",
+			"node_position": {
+				"x": 515.853088378906,
+				"y": -267.917572021484
+			},
+			"parameters": {
+				"angle": 30.0,
+				"round": 0.5,
+				"sx": 4.0,
+				"sy": 4.0
+			},
+			"seed_int": 0,
+			"type": "cairo"
+		},
+		{
+			"generic_size": 2,
+			"name": "mwf_mix_2",
+			"node_position": {
+				"x": 772.109436035156,
+				"y": -122.738098144531
+			},
+			"parameters": {},
+			"seed_int": 0,
+			"type": "mwf_mix"
+		},
+		{
+			"generic_size": 1,
+			"name": "quantize_3",
+			"node_position": {
+				"x": 940.0,
+				"y": -140.0
+			},
+			"parameters": {
+				"steps": 5.0
+			},
+			"seed_int": 0,
+			"type": "quantize"
+		},
+		{
+			"name": "wavelet_noise2",
+			"node_position": {
+				"x": 453.726501464844,
+				"y": 139.5
+			},
+			"parameters": {
+				"frequency": 2.0,
+				"iterations": 2.0,
+				"offset": 0.0,
+				"persistence": 0.5,
+				"scale_x": 2.0,
+				"scale_y": 2.0,
+				"type": 0.0
+			},
+			"seed_int": 169917496,
+			"type": "wavelet_noise2"
+		},
+		{
+			"generic_size": 1,
+			"name": "quantize_4",
+			"node_position": {
+				"x": 727.215515136719,
+				"y": 222.762069702148
+			},
+			"parameters": {
+				"steps": 9.0
+			},
+			"seed_int": 0,
+			"type": "quantize"
+		},
+		{
+			"name": "colorize",
+			"node_position": {
+				"x": 1141.72119140625,
+				"y": -108.200698852539
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.048248291015625,
+							"pos": 0.0,
+							"r": 0.12109375
+						},
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.1805419921875,
+							"pos": 0.181471613527254,
+							"r": 0.453125
+						},
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.157928466796875,
+							"pos": 0.273074666962369,
+							"r": 0.44921875
+						},
+						{
+							"a": 1.0,
+							"b": 0.55859375,
+							"g": 0.738148808479309,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "normal_map2",
+			"node_position": {
+				"x": 1122.42175292969,
+				"y": 25.5648536682129
+			},
+			"parameters": {
+				"buffer": 1.0,
+				"param2": 0.0,
+				"size": 10.0,
+				"strength": 2.0
+			},
+			"seed_int": 0,
+			"type": "normal_map2"
+		},
+		{
+			"name": "occlusion2",
+			"node_position": {
+				"x": 1195.91296386719,
+				"y": 222.537872314453
+			},
+			"parameters": {
+				"param0": 11.0,
+				"param1": 20.0,
+				"param2": 1.5,
+				"param3": 1.0
+			},
+			"seed_int": 0,
+			"type": "occlusion2"
+		},
+		{
+			"name": "emboss2",
+			"node_position": {
+				"x": 975.366088867188,
+				"y": 172.092956542969
+			},
+			"parameters": {
+				"param0": 9.0,
+				"param1": 0.0,
+				"param2": 5.0,
+				"param3": 1.0,
+				"param4": 0
+			},
+			"seed_int": 0,
+			"type": "emboss2"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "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",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

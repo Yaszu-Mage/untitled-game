@@ -5,6 +5,7 @@ var cameraPivot
 signal saySomething
 signal hideDialog
 var conversationActive : bool = false
+var hasInteractedInWater : bool = false
 var names : Array = []
 var conversation : Array = []
 func _ready() -> void:

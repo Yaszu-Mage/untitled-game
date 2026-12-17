@@ -495,6 +495,14 @@ animations = [{
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_kddj0"]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3v2ag"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 1.755, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_jej6c"]
+
 [node name="Player" type="CharacterBody3D" unique_id=311134080]
 script = ExtResource("1_3vyb7")
 
@@ -536,3 +544,8 @@ animation = &"idle_awayRight"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=514684450]
 visible = false
 mesh = SubResource("CapsuleMesh_kddj0")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=1161888660]
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_3v2ag")
+draw_pass_1 = SubResource("QuadMesh_jej6c")

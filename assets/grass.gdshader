@@ -2,8 +2,13 @@ shader_type spatial;
 uniform vec4 sandColor : source_color = vec4(0,0,0,0);
 uniform vec4 grassColor : source_color = vec4(0,0,0,0);
 uniform sampler2D noiseText : repeat_enable, filter_nearest;
+uniform sampler2D seaGround : repeat_enable, filter_nearest;
+uniform sampler2D seaGroundNormal : repeat_enable, filter_nearest;
+uniform sampler2D seaGroundORM : repeat_enable, filter_nearest;
 uniform float sandThreshold = 1.0f;
 const float maxSandThreshold = 1.0f + 0.2f;
+uniform float seaGroundThreshold =-4.0f;
+uniform vec2 UVSCALE = vec2(14);
 void vertex() {
 	// Called for every vertex the material is visible on.
 }
@@ -16,11 +21,19 @@ void fragment() {
 	if (world_pos.y >= sandThreshold || random(world_pos.xy) >= 1.0f) {
 		vec3 col = mix(grassColor.rgb * noise,grassColor.rgb,0.2); 
 		ALBEDO = col;
-	} else {
+	} else if (world_pos.y >= seaGroundThreshold || random(world_pos.xy) >= 1.0f) {
 		vec3 col = mix(sandColor.rgb * noise,sandColor.rgb,0.6);
 		//vec3 col = mix(mix(sandColor.rgb,texture(noiseText,UV).rgb,0.2),sandColor.rgb,0.8);
 		ALBEDO = col;
+	} else {
+		vec3 seaFloor = texture(seaGround,UV* UVSCALE).rgb;
+		vec3 seaFloorNormal = texture(seaGroundNormal,UV* UVSCALE).rgb;
+		vec3 seaFloorORM = texture(seaGroundORM,UV* UVSCALE).rgb;
+		ALBEDO = seaFloor;
+		NORMAL = seaFloorNormal;
+		
 	}
+	
 	// Called for every pixel the material is visible on.
 }
 

@@ -26,6 +26,7 @@ var SPRINT_BOOST = 1.3
 #Logic Holders
 @export var canSprint = true
 @export var isSprinting = false
+var isInWater = false
 var isWallRunning := false
 var wallRunTime := 0.0
 var wallJunmpLock := 0.0
@@ -43,6 +44,8 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
+	if !is_on_floor():
+		pass
 	if not is_on_floor() and not is_on_wall_only():
 		velocity += get_gravity() * delta
 	if canSprint and !isSprinting:
