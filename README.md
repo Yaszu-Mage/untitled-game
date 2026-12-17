@@ -23,3 +23,5 @@ FYI for reviewer, this project is unfinished, I will be shipping weekly with maj
 Also AI was lightly used for debugging the github actions that thing is evil :( otherwise no AI use
 
 PLEASE NOTE SOME OF THE LAPSES INCLUDE MATERIALS THAT HAVEN'T BEEN ADDED YET OR MODELS THAT I HAVEN'T ADDED YET
+
+TO MOVE ON THE BROWSER RELEASE PRESS ALT THEN USE WASD
