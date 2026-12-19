@@ -1,6 +1,6 @@
 shader_type spatial;
 uniform sampler2D noise2d : repeat_enable, filter_nearest;
-
+uniform vec3 color : source_color;
 
 
 void vertex() {
@@ -8,6 +8,8 @@ void vertex() {
 }
 
 void fragment() {
+	vec4 wood = texture(noise2d,UV);
+	ALBEDO = wood.rgb * color;
 	// Called for every pixel the material is visible on.
 }
 

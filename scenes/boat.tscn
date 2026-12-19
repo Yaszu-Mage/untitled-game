@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ct1pkl37w6fot" path="res://assets/nova/upLeft.png" id="8_pk4kp"]
 [ext_resource type="Texture2D" uid="uid://old05slkxek6" path="res://assets/nova/upRightWalk.png" id="9_7wp32"]
 [ext_resource type="Shader" uid="uid://bt3b4kdre3ew6" path="res://shaders/wood.gdshader" id="10_62oeg"]
+[ext_resource type="Shader" uid="uid://724giokrk2ku" path="res://shaders/rope.gdshader" id="11_xy6om"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dwlab"]
 size = Vector3(5.0854797, 6.946106, 1.826891)
@@ -476,16 +477,24 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_o0sex")
 
+[sub_resource type="Gradient" id="Gradient_xy6om"]
+offsets = PackedFloat32Array(0.3857143, 0.75, 1)
+colors = PackedColorArray(0.08427868, 0.027448213, 0, 1, 0.53244877, 0.34946528, 0.2076388, 1, 1, 0.596097, 0.33129278, 1)
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_62oeg"]
 noise_type = 3
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_px3ub"]
+width = 32
+height = 32
 noise = SubResource("FastNoiseLite_62oeg")
+color_ramp = SubResource("Gradient_xy6om")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6ld5q"]
 render_priority = 0
 shader = ExtResource("10_62oeg")
 shader_parameter/noise2d = SubResource("NoiseTexture2D_px3ub")
+shader_parameter/color = Color(1, 0.66388947, 0.35304084, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_cu2gq"]
 _surfaces = [{
@@ -558,6 +567,23 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_1os3i")
+
+[sub_resource type="Gradient" id="Gradient_3du28"]
+colors = PackedColorArray(0, 0, 0, 1, 0.95982045, 0.86827654, 0.7370624, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_px3ub"]
+noise_type = 2
+frequency = 0.0081
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pk4kp"]
+noise = SubResource("FastNoiseLite_px3ub")
+color_ramp = SubResource("Gradient_3du28")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_62oeg"]
+render_priority = 0
+shader = ExtResource("11_xy6om")
+shader_parameter/noise2d = SubResource("NoiseTexture2D_pk4kp")
+shader_parameter/color = Color(0.99999994, 0.8060601, 0.55641305, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_bf0dt"]
 _surfaces = [{
@@ -845,14 +871,17 @@ surface_material_override/0 = SubResource("ShaderMaterial_6ld5q")
 [node name="Cylinder" type="MeshInstance3D" parent="mesh" unique_id=1297449417]
 transform = Transform3D(0.37279856, 0, 0, 0, 0.37279856, 0, 0, 0, 0.37279856, -1.3758302, -0.4677576, 0)
 mesh = SubResource("ArrayMesh_0063d")
+surface_material_override/0 = SubResource("ShaderMaterial_6ld5q")
 
 [node name="Cylinder_001" type="MeshInstance3D" parent="mesh" unique_id=506778083]
 transform = Transform3D(-0.09358929, -0.013720883, -0.15222351, 0.14671667, 0.041954752, -0.09398527, 0.042830773, -0.1736973, -0.010676547, -1.1515298, 6.5507975, -0.48527226)
 mesh = SubResource("ArrayMesh_qyrje")
+surface_material_override/0 = SubResource("ShaderMaterial_62oeg")
 
 [node name="Cylinder_002" type="MeshInstance3D" parent="mesh" unique_id=1330470037]
 transform = Transform3D(0.11555709, -0.14116985, 0.022685807, 0.13958557, 0.11770282, 0.021422582, -0.030974856, 0.003759147, 0.1811724, -1.8910809, 6.6927085, 0.068968356)
 mesh = SubResource("ArrayMesh_lw6pk")
+surface_material_override/0 = SubResource("ShaderMaterial_62oeg")
 
 [node name="Plane" type="MeshInstance3D" parent="mesh" unique_id=237092278]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -5.010864, 5.955167, 0)
@@ -861,23 +890,29 @@ mesh = SubResource("ArrayMesh_evv4r")
 [node name="Torus" type="MeshInstance3D" parent="mesh" unique_id=187915685]
 transform = Transform3D(0.48292756, 0, 0, 0, 0.48292756, 0, 0, 0, 0.48292756, -1.3579187, 6.697564, 0)
 mesh = SubResource("ArrayMesh_fsggc")
+surface_material_override/0 = SubResource("ShaderMaterial_62oeg")
 
 [node name="Torus_001" type="MeshInstance3D" parent="mesh" unique_id=638635712]
 transform = Transform3D(0.48292756, 0, 0, 0, 0.48292756, 0, 0, 0, 0.48292756, -1.3579187, 6.4724917, 0)
 mesh = SubResource("ArrayMesh_bt8vh")
+surface_material_override/0 = SubResource("ShaderMaterial_62oeg")
 
 [node name="Torus_002" type="MeshInstance3D" parent="mesh" unique_id=386401604]
 transform = Transform3D(0.48292756, 0, 0, 0, 0.48292756, 0, 0, 0, 0.48292756, -1.3579187, 6.1832128, 0)
 mesh = SubResource("ArrayMesh_wo52m")
+surface_material_override/0 = SubResource("ShaderMaterial_62oeg")
 
 [node name="Torus_003" type="MeshInstance3D" parent="mesh" unique_id=1459431993]
 transform = Transform3D(0.48292756, 0, 0, 0, 0.48292756, 0, 0, 0, 0.48292756, -1.3579187, 10.064245, 0)
 mesh = SubResource("ArrayMesh_m2jbu")
+surface_material_override/0 = SubResource("ShaderMaterial_62oeg")
 
 [node name="Torus_004" type="MeshInstance3D" parent="mesh" unique_id=518329275]
 transform = Transform3D(0.48292756, 0, 0, 0, 0.48292756, 0, 0, 0, 0.48292756, -1.3579187, 10.353524, 0)
 mesh = SubResource("ArrayMesh_6ld5q")
+surface_material_override/0 = SubResource("ShaderMaterial_62oeg")
 
 [node name="Torus_005" type="MeshInstance3D" parent="mesh" unique_id=345590730]
 transform = Transform3D(0.48292756, 0, 0, 0, 0.48292756, 0, 0, 0, 0.48292756, -1.3579187, 10.578596, 0)
 mesh = SubResource("ArrayMesh_62oeg")
+surface_material_override/0 = SubResource("ShaderMaterial_62oeg")
