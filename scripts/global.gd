@@ -8,6 +8,7 @@ var conversationActive : bool = false
 var hasInteractedInWater : bool = false
 var names : Array = []
 var conversation : Array = []
+var water : MeshInstance3D
 func _ready() -> void:
 	queueWords("fuh","Meursault")
 	queueWords("I look up, the sun is shining the same way it did the day I killed mother", "Meursault")

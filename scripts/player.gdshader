@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, depth_draw_always;
 
+uniform vec4 horizonColor : source_color = vec4(0.55,0.65,0.85,1.0);
 uniform vec4 shallowColor : source_color = vec4(0.25,0.75,0.8,0.7);
 uniform vec4 deepColor : source_color = vec4(0.05,0.2,0.4,0.95);
 uniform float depth_distance = 3.0;
@@ -15,17 +16,21 @@ uniform float noiseScale = 0.15;
 uniform float waveHeight = 0.25;
 uniform float waveSpeed = 1.0;
 uniform float waveFreq = 1.5;
+uniform float fadeStart = 150.0;
+uniform float fadeEnd = 190.0;
 uniform float refractionStrength = 0.03;
 
 uniform sampler2D depthTex : hint_depth_texture, repeat_disable, filter_nearest;
 uniform sampler2D screenTex : hint_screen_texture, repeat_disable, filter_linear;
 
 varying vec3 world_pos;
-
+uniform float wave_time = 0.0;
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz;
-	float w = sin(world_pos.x * waveFreq + TIME * waveSpeed) + sin(world_pos.z * waveFreq * 0.8 + TIME * waveSpeed * 1.3);
-	VERTEX.y += w * 0.5 * waveHeight;
+	float w = sin(world_pos.x * waveFreq + wave_time * waveSpeed) + sin(world_pos.z * waveFreq * 0.8 + wave_time * waveSpeed * 1.3);
+	float dist = distance(world_pos.xz,CAMERA_POSITION_WORLD.xz);
+	float waveFade = 1.0 - smoothstep(fadeStart * 0.3, fadeStart, dist);
+	VERTEX.y += w * waveHeight * waveFade;
 	// Called for every vertex the material is visible on.
 }
 
@@ -66,10 +71,13 @@ void fragment() {
 	float foam_mask = clamp(1.0 - depthdiff / foamDistance, 0.0, 1.0);
 	float foam = step(foamCutoff, foam_mask * foam_noise + foam_mask * 0.5) * has_geometry;
 	vec3 col = mix(refracted,water_col.rgb,water_col.a);
+	float edgeDist = distance(world_pos.xz,CAMERA_POSITION_WORLD.xz);
+	float fade = smoothstep(fadeStart, fadeEnd, edgeDist);
 	
-	ALBEDO = col;
+	ALBEDO = col * (1.0-fade);
+	EMISSION = horizonColor.rgb * fade;
+	SPECULAR = mix(0.6,0.0,fade);
 	ROUGHNESS = 0.1;
-	SPECULAR = 0.6;
 }
 
 void light() {

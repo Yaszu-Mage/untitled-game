@@ -9,7 +9,6 @@ func _physics_process(delta: float) -> void:
 	updateAnimation()
 	if not is_on_floor() and not is_on_wall_only():
 		velocity += get_gravity() * delta
-	print(targetPosition.distance_to(global_position))
 	if navAgent.is_navigation_finished():
 		newPath()
 	var nextPosition : Vector3 = navAgent.get_next_path_position()
@@ -17,7 +16,6 @@ func _physics_process(delta: float) -> void:
 	direction.y = 0
 	direction = direction.normalized()
 	velocity += direction * movement_speed
-	print(velocity)
 
 
 const ANIMS = ["forward","forwardRight","Right","awayRight","away","awayLeft","Left","forwardLeft"]
