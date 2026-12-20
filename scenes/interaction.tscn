@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dobe27yq5owdl"]
+
+[ext_resource type="Texture2D" uid="uid://civljiu3e2jms" path="res://assets/interact.png" id="1_eqegh"]
+[ext_resource type="Script" uid="uid://da7s0b8ydv71h" path="res://scripts/interaction.gd" id="1_krms6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_krms6"]
+
+[node name="Interaction" type="Node3D" unique_id=780064051]
+script = ExtResource("1_krms6")
+
+[node name="sprite" type="Sprite3D" parent="." unique_id=673345720]
+transform = Transform3D(-0.61947393, 0, 0.78501725, 0, 1, 0, -0.78501725, 0, -0.61947393, 0, 0, 0)
+pixel_size = 0.025
+billboard = 2
+no_depth_test = true
+texture_filter = 0
+texture = ExtResource("1_eqegh")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=978374090]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2013770301]
+shape = SubResource("BoxShape3D_krms6")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

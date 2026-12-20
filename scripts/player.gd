@@ -36,7 +36,6 @@ var lastWallNormal := Vector3.ZERO
 var jumpCount = 0
 #Sprint Cooldown in seconds
 var sprintCooldown = 1.5
-@onready var water: MeshInstance3D = $water
 
 func _ready(): 
 	springArm.add_excluded_object(get_rid())

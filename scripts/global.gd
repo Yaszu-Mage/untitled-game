@@ -11,19 +11,26 @@ var names : Array = []
 var conversation : Array = []
 var fonts : Array = []
 var sounds : Array = []
+var profiles : Array = []
 var water : MeshInstance3D
+enum validChatTypes {
+	Normal,
+	Kit
+}
+
 func _ready() -> void:
 	pass
-	queueWords("fuh","Meursault","normal","normal")
-	queueWords("I look up, the sun is shining the same way it did the day I killed mother", "Meursault","normal","normal")
-	queueWords("Existence is unbearably discomforting,", "Meursault","kit","kit")
-	queueWords("Freedom terrifying, definitions arbitrary and fragile", "Meursault","normal","normal")
+	#queueWords("fuh","Meursault","normal","normal")
+	#queueWords("I look up, the sun is shining the same way it did the day I killed mother", "Meursault","normal","normal")
+	#queueWords("Existence is unbearably discomforting,", "Meursault","kit","kit")
+	#queueWords("Freedom terrifying, definitions arbitrary and fragile", "Meursault","normal","normal")
 
-func queueWords(words : String, title : String, font : String, sound : String):
+func queueWords(words : String, title : String, font : validChatTypes, sound : AudioStream,profile : Texture):
 	names.append(title)
 	conversation.append(words)
 	fonts.append(font)
 	sounds.append(sound)
+	profiles.append(profile)
 	if !conversationActive:
 		conversationActive = true 
 		converse()
@@ -31,7 +38,7 @@ func queueWords(words : String, title : String, font : String, sound : String):
 func converse():
 	if conversation.size() >= 1 and names.size() >= 1:
 		print("removal of ", conversation[0], " ",names[0])
-		saySomething.emit(conversation[0],names[0],fonts[0],sounds[0])
+		saySomething.emit(conversation[0],names[0],fonts[0],sounds[0],profiles[0])
 		conversation.remove_at(0)
 		names.remove_at(0)
 		fonts.remove_at(0)

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dbedu4ne1ytxr"]
+
+[ext_resource type="PackedScene" uid="uid://dobe27yq5owdl" path="res://scenes/interaction.tscn" id="1_f0w1h"]
+[ext_resource type="Script" uid="uid://dhgxf8cpnw3kr" path="res://scripts/chat_interaction.gd" id="1_vn4bg"]
+
+[node name="ChatInteraction" type="Node3D" unique_id=2033168444]
+script = ExtResource("1_vn4bg")
+
+[node name="Interaction" parent="." unique_id=780064051 node_paths=PackedStringArray("triggerNode") instance=ExtResource("1_f0w1h")]
+triggerNode = NodePath("..")
