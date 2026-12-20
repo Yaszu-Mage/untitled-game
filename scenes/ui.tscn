@@ -1,17 +1,20 @@
-[gd_scene format=3 uid="uid://owo31yu4cmuo"]
+[gd_scene format=4 uid="uid://owo31yu4cmuo"]
 
 [ext_resource type="Texture2D" uid="uid://da8wtlcf605pj" path="res://assets/barouter.png" id="1_x4jx1"]
 [ext_resource type="Script" uid="uid://dwyiqwfcdxugi" path="res://scripts/ui.gd" id="1_yev5y"]
 [ext_resource type="Texture2D" uid="uid://mihvcivhlvsd" path="res://assets/barinner.png" id="2_yev5y"]
-[ext_resource type="FontFile" uid="uid://dkif2xdhj5pu8" path="res://assets/fonts/daydream_3/daydream.otf" id="5_wm3ai"]
 [ext_resource type="Texture2D" uid="uid://dtfud1ng8jyg4" path="res://assets/tailHealthBarUnder.png" id="6_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://bxa3xvq1otnid" path="res://assets/carmen.png" id="7_cgfq5"]
 [ext_resource type="Texture2D" uid="uid://mfyn71noj08y" path="res://assets/tailHealthBarOver.png" id="7_ktti3"]
+[ext_resource type="FontFile" uid="uid://dvplvhxsnw4lc" path="res://assets/KiwiSoda.ttf" id="8_6rmj2"]
 [ext_resource type="Texture2D" uid="uid://bf2kiq7m71lsm" path="res://assets/tailHealthBarCenter.png" id="8_ktti3"]
 [ext_resource type="AudioStream" uid="uid://b05vlgffihho3" path="res://assets/distortion.mp3" id="9_cgfq5"]
 [ext_resource type="PackedScene" uid="uid://dbedu4ne1ytxr" path="res://scenes/chat_interaction.tscn" id="10_7dvkv"]
 [ext_resource type="Script" uid="uid://b5nwcqw2sglbo" path="res://quote.gd" id="11_vdcm2"]
 [ext_resource type="AudioStream" uid="uid://bkw25i4wwu4r6" path="res://assets/speak.wav" id="12_6rmj2"]
+[ext_resource type="Texture2D" uid="uid://c0yrb45u4u44n" path="res://assets/givenAssets/10-30-2026-1132-0001.png" id="13_qsv74"]
+[ext_resource type="Texture2D" uid="uid://ck1vyiqw2gqou" path="res://assets/givenAssets/10-30-2026-1132-0007.png" id="14_cof4p"]
+[ext_resource type="Texture2D" uid="uid://ixfuc355dj1s" path="res://assets/Hand_Cosmetic_Default.png" id="14_h1mc3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
 bg_color = Color(0, 0, 0, 1)
@@ -33,10 +36,67 @@ shadow_offset = Vector2(10, 10)
 
 [sub_resource type="Resource" id="Resource_vdcm2"]
 script = ExtResource("11_vdcm2")
-title = "Carmen"
+title = "!@#!@#!@"
 words = "Well, it looks like your dreams end here."
+font = 2
 profile = ExtResource("7_cgfq5")
 sound = ExtResource("12_6rmj2")
+metadata/_custom_type_script = "uid://b5nwcqw2sglbo"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cof4p"]
+load_path = "res://.godot/imported/carmen.png-d8987df826c5170d64f307cf85ad5508.ctex"
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_f7tlh"]
+data = PackedByteArray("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HVNzqtlgIRRAUSkFjiG0MEyCKaasYQAAIJt0999+tlgm3e62wWA00xbFZJQimG02RJQRMtDDGEIv8GZEskiRWyvH7tdbBZb5K0VpkghkksgyQUU444YtJjSrA02EQIaJLCRYJMNuu20q62yQWzxaWRrZDYbbbDSOMFAoGHDTBNgytlIAA0QjAiESLFPNtfHFJhpktmurosMQ2XXSy4YpMjATgkUxRLMkNYIAgFBICEAk2a3a66zQyBJZ799fFLbZF10tkJKSTKYwhIokCwVFjCECagwyiSILI112muhsEgES+b663TTbXSLIYAKCKSKiOCQQpkoKJBAnDFJJFAEyWyrdbopLBKaaH02uumu1180iQ0QikYUhlgEArEQF1wJw62rs6O7R8YQADQE53NlBaS2WCLBGGxiCIQaLBRAENmsnW2aGSQU0SRXNdbbrddrbIglEIBBFRZQtjEwyBFBEgiimGEEBTDNNI1migkggAAgWxWXTXa3xxSBIKBSKASkWJRIElgICBIQlJIokEmmKHSFLZYYIIAAJGNhmmmuu1tsiQQAUAAgIoikCRJLIIASMJRYRKAIAhksfbe7SWAUghBcaLDLNNbbbFkkAJCJRKbYsVCgSS2mUUiMUSiSQQBTIHm2t0thogIIUAAmGC2KaKxZZYaKKQgSiHbTZJMO12hggUgoEkgigCBapZbZLIaJRFFAAAEFqg0MS2SySQCAighCUiwiCYbdrFskCDLKRRIIUQAWmSQwGiQikikCQIYtdC3+321ssEIAQCE4UEAAQWBbJZaYACKACD7QogBgNBxwAIYUC0QA40wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNONONONONMI040404040wjTjTjTjTjTCNFONFONFOMEUUUUUUUAAA==")
+format = 3
+
+[sub_resource type="Resource" id="Resource_8k7j3"]
+script = ExtResource("11_vdcm2")
+title = "!@#!@#!@"
+words = "Really wanted to be unique, huh. Well, there is always next time."
+font = 2
+profile = SubResource("CompressedTexture2D_cof4p")
+sound = SubResource("AudioStreamWAV_f7tlh")
+metadata/_custom_type_script = "uid://b5nwcqw2sglbo"
+
+[sub_resource type="Resource" id="Resource_6rmj2"]
+script = ExtResource("11_vdcm2")
+title = "Nova"
+words = "Who-"
+profile = ExtResource("13_qsv74")
+sound = ExtResource("12_6rmj2")
+metadata/_custom_type_script = "uid://b5nwcqw2sglbo"
+
+[sub_resource type="Resource" id="Resource_qsv74"]
+script = ExtResource("11_vdcm2")
+title = "!@#!@#!@"
+words = "Tell me, what is it your heart truly desires"
+font = 2
+profile = ExtResource("7_cgfq5")
+sound = ExtResource("12_6rmj2")
+metadata/_custom_type_script = "uid://b5nwcqw2sglbo"
+
+[sub_resource type="Resource" id="Resource_h1mc3"]
+script = ExtResource("11_vdcm2")
+title = "Nova"
+words = "To sail."
+profile = ExtResource("14_cof4p")
+sound = ExtResource("12_6rmj2")
+metadata/_custom_type_script = "uid://b5nwcqw2sglbo"
+
+[sub_resource type="Resource" id="Resource_cof4p"]
+script = ExtResource("11_vdcm2")
+title = "!@#!@#!@"
+words = "Then go."
+font = 2
+profile = ExtResource("7_cgfq5")
+sound = ExtResource("12_6rmj2")
+metadata/_custom_type_script = "uid://b5nwcqw2sglbo"
+
+[sub_resource type="Resource" id="Resource_vsj0x"]
+script = ExtResource("11_vdcm2")
+profile = ExtResource("14_h1mc3")
+sound = ExtResource("9_cgfq5")
 metadata/_custom_type_script = "uid://b5nwcqw2sglbo"
 
 [node name="UI" type="Control" unique_id=102047385]
@@ -74,7 +134,7 @@ texture_progress = ExtResource("2_yev5y")
 layout_mode = 1
 offset_right = 540.0
 offset_bottom = 540.0
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.38, 0.38)
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
@@ -150,12 +210,14 @@ text = "!@$%&%!"
 [node name="RichTextLabel" type="RichTextLabel" parent="middle/PanelContainer/HBoxContainer" unique_id=1213540168]
 custom_minimum_size = Vector2(0, 98)
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("5_wm3ai")
-theme_override_font_sizes/normal_font_size = 8
+theme_override_fonts/normal_font = ExtResource("8_6rmj2")
+theme_override_font_sizes/normal_font_size = 16
 text = "I look up, the sun is shining the same way it did the day I killed mother. Existence is unbearably discomforting. Freedom terrifying, definitions arbitrary and fragile."
 
 [node name="player" type="AudioStreamPlayer" parent="." unique_id=110617530]
 stream = ExtResource("9_cgfq5")
 
 [node name="ChatInteraction" parent="." unique_id=2033168444 instance=ExtResource("10_7dvkv")]
-chat = Array[ExtResource("11_vdcm2")]([SubResource("Resource_vdcm2")])
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2000, 2000, 2000)
+chat = Array[ExtResource("11_vdcm2")]([SubResource("Resource_vdcm2"), SubResource("Resource_8k7j3"), SubResource("Resource_6rmj2"), SubResource("Resource_qsv74"), SubResource("Resource_h1mc3"), SubResource("Resource_cof4p"), SubResource("Resource_vsj0x")])
+disabled = true

@@ -17,8 +17,10 @@ func _ready() -> void:
 
 func death():
 	death_panel.visible = true
+	$player.play()
+	await $player.finished
 	chat_interaction.trigger()
-	
+	$middle.visible = true
 
 var cancelWords : bool = false
 var queuedWords : Array = []
@@ -40,7 +42,8 @@ var punctuation = [",",".","?","!","-",";"]
 var speechId : int = 0
 var fontBank = {
 	Global.validChatTypes.Normal : preload("res://assets/fonts/daydream_3/daydream.otf"),
-	Global.validChatTypes.Kit : preload("res://assets/fonts/Cat paw.ttf")
+	Global.validChatTypes.Kit : preload("res://assets/fonts/Cat paw.ttf"),
+	Global.validChatTypes.Carmen : preload("res://assets/KiwiSoda.ttf")
 }
 var queue : Array[Dictionary] = [] 
 func saySomething(words : String, title : String, font : Global.validChatTypes, sound : AudioStream, profile : Texture) -> void:
@@ -69,6 +72,8 @@ func speakLine(line : Dictionary) -> void:
 		Global.validChatTypes.Normal:
 			textBox.add_theme_font_size_override("normal_font_size",10)
 		Global.validChatTypes.Kit:
+			textBox.add_theme_font_size_override("normal_font_size",16)
+		Global.validChatTypes.Carmen:
 			textBox.add_theme_font_size_override("normal_font_size",16)
 	speaker.stream = line.sound
 	for ch in line.words:

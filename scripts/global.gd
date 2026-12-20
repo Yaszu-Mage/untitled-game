@@ -29,8 +29,11 @@ func _ready() -> void:
 	#queueWords("Existence is unbearably discomforting,", "Meursault","kit","kit")
 	#queueWords("Freedom terrifying, definitions arbitrary and fragile", "Meursault","normal","normal")
 
-func checkDeath():
+func checkDeath(health):
+	
 	if health <= 0:
+		print("killed")
+		await get_tree().create_timer(0.3).timeout
 		death.emit()
 
 func queueWords(words : String, title : String, font : validChatTypes, sound : AudioStream,profile : Texture):
