@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://da7s0b8ydv71h" path="res://scripts/interaction.gd" id="1_krms6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_krms6"]
+size = Vector3(2, 2, 2)
 
 [node name="Interaction" type="Node3D" unique_id=780064051]
 script = ExtResource("1_krms6")

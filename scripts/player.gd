@@ -47,12 +47,35 @@ func _ready():
 		plane.size.y / float(plane.subdivide_depth + 1) * scale.z
 		)
 	Global.death.connect(death)
+	Global.player = self
+var disabled = false
+var holdPosition = Vector3.ZERO
+var holdNode
+func toggleOff(node : Node3D):
+	disabled = true
+	sprite.visible = false
+	self.global_position = node.global_position
+	holdPosition = node.global_position
+	holdNode = node
+	$CollisionShape3D.disabled = true
+func toggleOn():
+	$CollisionShape3D.disabled = false
+	sprite.visible = true
+	disabled = false
+	holdNode.toggleOff()
+	self.global_position.y += 0.8
+	holdNode = null
+
 var dead = false
 func death():
 	dead = true
 	audioPlayer.stop()
 @export var grid_step : Vector2
 func _physics_process(delta: float) -> void:
+	if disabled == true:
+		self.global_position = holdPosition
+		holdPosition = holdNode.global_position
+		return
 	if dead:
 		self.global_position = Vector3(1000,1000,1000)
 		audioPlayer.stop()
@@ -121,6 +144,8 @@ func notAtLimit() -> bool:
 	return false
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump") and disabled == true:
+		toggleOn()
 	if event.is_action_pressed("esc"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

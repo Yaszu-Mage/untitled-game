@@ -13,7 +13,6 @@ func _physics_process(delta: float) -> void:
 		global_position.y = lerp(global_position.y,Global.water.globalWaterY(self,draw_depth),1.0)
 	move_and_slide()
 
-@onready var sprite: Sprite3D = $sprite
 
 func trigger():
 	pass

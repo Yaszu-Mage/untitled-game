@@ -16,6 +16,7 @@ var fonts : Array = []
 var sounds : Array = []
 var profiles : Array = []
 var water : MeshInstance3D
+var player : Node3D
 enum validChatTypes {
 	Normal,
 	Kit,

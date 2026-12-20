@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Untitled Game"
-run/main_scene="uid://r8s3366yay4b"
+run/main_scene="uid://ddn8i7fth4qln"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/image="uid://dwvwxof07krcc"
 config/icon="res://icon.svg"

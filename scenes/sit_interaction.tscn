@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dv7bjitdgpkpb"]
+
+[ext_resource type="PackedScene" uid="uid://dobe27yq5owdl" path="res://scenes/interaction.tscn" id="1_l2jlg"]
+[ext_resource type="Script" uid="uid://drj1ubnv84lvj" path="res://scripts/sit_interaction.gd" id="1_laj3d"]
+[ext_resource type="Script" uid="uid://c0ndajn0tdayj" path="res://scripts/sitForward.gd" id="5_tpdkk"]
+[ext_resource type="Texture2D" uid="uid://bklu4frs3sf82" path="res://assets/givenAssets/10-30-2026-1132-0003.png" id="5_wie8j"]
+[ext_resource type="Texture2D" uid="uid://ci0jstkedktio" path="res://assets/givenAssets/10-30-2026-1132-0004.png" id="6_cafgk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7varp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_wie8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_cafgk")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="sit_interaction" type="Node3D" unique_id=1795732676]
+script = ExtResource("1_laj3d")
+
+[node name="Interaction" parent="." unique_id=780064051 node_paths=PackedStringArray("triggerNode") instance=ExtResource("1_l2jlg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.021407485, 0)
+triggerNode = NodePath("..")
+
+[node name="sprite" type="AnimatedSprite3D" parent="." unique_id=2139324897]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.2633227, 0, 0)
+visible = false
+no_depth_test = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_7varp")
+autoplay = "default"
+frame_progress = 0.45537698
+
+[node name="Marker3D" type="Node3D" parent="." unique_id=405193406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.62, 0)
+script = ExtResource("5_tpdkk")

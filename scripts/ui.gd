@@ -141,9 +141,11 @@ func speakLine(line : Dictionary) -> void:
 #	activeSpeaking = false
 
 func showDialog():
+	$middle.visible = true
 	$middle/Portrait.visible = true
 	$middle/PanelContainer.visible = true
 func hideDialog():
+	$middle.visible = false
 	$middle/Portrait.visible = false
 	$middle/PanelContainer.visible = false
 	speaker.stop()

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dpgbpgp14tnvd" path="res://scripts/playground.gd" id="1_2q4k0"]
 [ext_resource type="Shader" uid="uid://c8ics1n4p8pby" path="res://shaders/checker.gdshader" id="1_hddm4"]
 [ext_resource type="PackedScene" uid="uid://ber64kase305o" path="res://scenes/player.tscn" id="2_kddj0"]
-[ext_resource type="Script" uid="uid://c4apf0u0mltnt" path="res://scenes/world.gd" id="3_q8s1k"]
 [ext_resource type="PackedScene" uid="uid://b04kt1vggsd03" path="res://scenes/npc.tscn" id="4_q8s1k"]
 [ext_resource type="Script" uid="uid://qo7a2tbi5chh" path="res://scripts/island_generator.gd" id="5_mm0a5"]
 [ext_resource type="Shader" uid="uid://dbs1odcs0yrq3" path="res://scripts/player.gdshader" id="6_emj6c"]
@@ -39,7 +38,6 @@ sky_material = SubResource("ProceduralSkyMaterial_kddj0")
 background_mode = 2
 sky = SubResource("Sky_q8s1k")
 glow_enabled = true
-volumetric_fog_enabled = true
 volumetric_fog_density = 0.0
 volumetric_fog_length = 791.03
 
@@ -334,9 +332,6 @@ directional_shadow_mode = 0
 directional_shadow_fade_start = 1.0
 
 [node name="Player" parent="." unique_id=311134080 groups=["player"] instance=ExtResource("2_kddj0")]
-
-[node name="world" type="Node" parent="." unique_id=1428524213]
-script = ExtResource("3_q8s1k")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=730211479]
 navigation_mesh = SubResource("NavigationMesh_u2tho")
