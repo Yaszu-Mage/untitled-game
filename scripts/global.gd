@@ -43,6 +43,7 @@ func converse():
 		names.remove_at(0)
 		fonts.remove_at(0)
 		sounds.remove_at(0)
+		profiles.remove_at(0)
 	else:
 		hideDialog.emit()
 

@@ -1,6 +1,9 @@
 extends Control
 @onready var staminaBar := $bottomLeft/progressbar as TextureProgressBar
+var speaker := AudioStreamPlayer.new()
 func _ready() -> void:
+	speaker.volume_db = -5
+	add_child(speaker)
 	Global.staminaChanged.connect(updateBar)
 	Global.saySomething.connect(saySomething)
 	Global.hideDialog.connect(hideDialog)
@@ -20,62 +23,103 @@ func updateBar(stamina):
 var textCooldown : float = 0.05
 var punctuationCooldown : float = 0.05
 var punctuation = [",",".","?","!","-",";"]
-var speechId = 0
+var speechId : int = 0
 var fontBank = {
 	Global.validChatTypes.Normal : preload("res://assets/fonts/daydream_3/daydream.otf"),
 	Global.validChatTypes.Kit : preload("res://assets/fonts/Cat paw.ttf")
 }
-
-func saySomething(words : String, title : String, font : Global.validChatTypes, sound : AudioStream, profile : Texture):
+var queue : Array[Dictionary] = [] 
+func saySomething(words : String, title : String, font : Global.validChatTypes, sound : AudioStream, profile : Texture) -> void:
+	queue.append({"words" : words, "title" : title, "font" : font, "sound" : sound, "profile" : profile})
 	if activeSpeaking:
-		queuedTitle.append(title)
-		queuedWords.append(words)
-		queuedFonts.append(font)
-		queuedSounds.append(sound)
-		queuedProfiles.append(profile)
-		cancelWords = true
-		return
+		speechId += 1
+	else:
+		runQueue()
+
+func runQueue() -> void:
 	activeSpeaking = true
-	textBox.clear()
+	while not queue.is_empty():
+		await speakLine(queue.pop_front())
+	activeSpeaking = false
+
+func speakLine(line : Dictionary) -> void:
+	speechId += 1
+	var heldId := speechId
 	showDialog()
 	textBox.text = ""
-	textBox.add_theme_font_override("normal_font",fontBank.get(font))
-	match font:
+	nameBox.text = line.title
+	print(line.profile)
+	portrait.texture = line.profile
+	textBox.add_theme_font_override("normal_font", fontBank.get(line.font))
+	match line.font:
 		Global.validChatTypes.Normal:
 			textBox.add_theme_font_size_override("normal_font_size",10)
 		Global.validChatTypes.Kit:
 			textBox.add_theme_font_size_override("normal_font_size",16)
-	speechId += 1
-	var heldId = speechId
-	nameBox.text = title
-	portrait.texture = profile
-	for ch in words:
-		var speak = AudioStreamPlayer.new()
-		speak.stream = sound
-		add_child(speak)
-		speak.play()
-		speak.volume_db = -5
-		var heldCooldown = textCooldown
-		for punct in punctuation:
-			if ch == punct:
-				heldCooldown += punctuationCooldown
-		if cancelWords:
-			activeSpeaking = false
-			cancelWords = false
-			if queuedWords.size() >= 1 and queuedTitle.size() >= 1:
-				saySomething(queuedWords[0],queuedTitle[0],queuedFonts[0],queuedSounds[0],queuedProfiles[0])
-				queuedWords.remove_at(0)
-				queuedTitle.remove_at(0)
-				queuedFonts.remove_at(0)
-				queuedSounds.remove_at(0)
-				queuedProfiles.remove_at(0)
-			break
-		await get_tree().create_timer(heldCooldown).timeout
-		if speechId != heldId:
+	speaker.stream = line.sound
+	for ch in line.words:
+		speaker.play()
+		var cooldown := textCooldown
+		if ch in punctuation:
+			cooldown += punctuationCooldown
+		await get_tree().create_timer(cooldown).timeout
+		if heldId != speechId:
 			break
 		textBox.text += ch
-		speak.stop()
-	activeSpeaking = false
+		speaker.stop()
+	speaker.stop()
+		
+
+#func saySomething(words : String, title : String, font : Global.validChatTypes, sound : AudioStream, profile : Texture):
+#	if activeSpeaking:
+#		queuedTitle.append(title)
+#		queuedWords.append(words)
+#		queuedFonts.append(font)
+#		queuedSounds.append(sound)
+#		queuedProfiles.append(profile)
+#		cancelWords = true
+#		return
+#	activeSpeaking = true
+#	textBox.clear()
+#	showDialog()
+#	textBox.text = ""
+#	textBox.add_theme_font_override("normal_font",fontBank.get(font))
+#	match font:
+#		Global.validChatTypes.Normal:
+#			textBox.add_theme_font_size_override("normal_font_size",10)
+#		Global.validChatTypes.Kit:
+#			textBox.add_theme_font_size_override("normal_font_size",16)
+#	speechId += 1
+#	var heldId = speechId
+#	nameBox.text = title
+#	portrait.texture = profile
+#	for ch in words:
+#		var speak = AudioStreamPlayer.new()
+#		speak.stream = sound
+#		add_child(speak)
+#		speak.play()
+#		speak.volume_db = -5
+#		var heldCooldown = textCooldown
+#		for punct in punctuation:
+#			if ch == punct:
+#				heldCooldown += punctuationCooldown
+#		if cancelWords:
+#			activeSpeaking = false
+#			cancelWords = false
+#			if queuedWords.size() >= 1 and queuedTitle.size() >= 1:
+#				saySomething(queuedWords[0],queuedTitle[0],queuedFonts[0],queuedSounds[0],queuedProfiles[0])
+#				queuedWords.remove_at(0)
+#				queuedTitle.remove_at(0)
+#				queuedFonts.remove_at(0)
+#				queuedSounds.remove_at(0)
+#				queuedProfiles.remove_at(0)
+#			break
+#		await get_tree().create_timer(heldCooldown).timeout
+#		if speechId != heldId:
+#			break
+#		textBox.text += ch
+#		speak.stop()
+#	activeSpeaking = false
 
 func showDialog():
 	$middle/Portrait.visible = true
@@ -83,3 +127,7 @@ func showDialog():
 func hideDialog():
 	$middle/Portrait.visible = false
 	$middle/PanelContainer.visible = false
+	speaker.stop()
+	speechId += 1
+	queue.clear()
+	portrait.visible = false
