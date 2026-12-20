@@ -599,3 +599,5 @@ shape = SubResource("WorldBoundaryShape3D_a8ls1")
 [node name="water" type="MeshInstance3D" parent="water/waterCollision" unique_id=934947025 groups=["water"]]
 mesh = SubResource("PlaneMesh_60mlk")
 script = ExtResource("14_oprun")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1028915863]

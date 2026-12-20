@@ -3,8 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://da8wtlcf605pj" path="res://assets/barouter.png" id="1_x4jx1"]
 [ext_resource type="Script" uid="uid://dwyiqwfcdxugi" path="res://scripts/ui.gd" id="1_yev5y"]
 [ext_resource type="Texture2D" uid="uid://mihvcivhlvsd" path="res://assets/barinner.png" id="2_yev5y"]
-[ext_resource type="Texture2D" uid="uid://chre11s46gw25" path="res://assets/meursault.webp" id="4_gdt2y"]
 [ext_resource type="FontFile" uid="uid://dkif2xdhj5pu8" path="res://assets/fonts/daydream_3/daydream.otf" id="5_wm3ai"]
+[ext_resource type="Texture2D" uid="uid://dtfud1ng8jyg4" path="res://assets/tailHealthBarUnder.png" id="6_p7vwb"]
+[ext_resource type="Texture2D" uid="uid://bxa3xvq1otnid" path="res://assets/carmen.png" id="7_cgfq5"]
+[ext_resource type="Texture2D" uid="uid://mfyn71noj08y" path="res://assets/tailHealthBarOver.png" id="7_ktti3"]
+[ext_resource type="Texture2D" uid="uid://bf2kiq7m71lsm" path="res://assets/tailHealthBarCenter.png" id="8_ktti3"]
+[ext_resource type="AudioStream" uid="uid://b05vlgffihho3" path="res://assets/distortion.mp3" id="9_cgfq5"]
+[ext_resource type="PackedScene" uid="uid://dbedu4ne1ytxr" path="res://scenes/chat_interaction.tscn" id="10_7dvkv"]
+[ext_resource type="Script" uid="uid://b5nwcqw2sglbo" path="res://quote.gd" id="11_vdcm2"]
+[ext_resource type="AudioStream" uid="uid://bkw25i4wwu4r6" path="res://assets/speak.wav" id="12_6rmj2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
+bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhqgy"]
 content_margin_left = 4.0
@@ -20,6 +30,14 @@ border_color = Color(0, 0, 0, 1)
 corner_detail = 20
 shadow_size = 2
 shadow_offset = Vector2(10, 10)
+
+[sub_resource type="Resource" id="Resource_vdcm2"]
+script = ExtResource("11_vdcm2")
+title = "Carmen"
+words = "Well, it looks like your dreams end here."
+profile = ExtResource("7_cgfq5")
+sound = ExtResource("12_6rmj2")
+metadata/_custom_type_script = "uid://b5nwcqw2sglbo"
 
 [node name="UI" type="Control" unique_id=102047385]
 layout_mode = 3
@@ -52,16 +70,51 @@ nine_patch_stretch = true
 texture_over = ExtResource("1_x4jx1")
 texture_progress = ExtResource("2_yev5y")
 
+[node name="topRight" type="MarginContainer" parent="." unique_id=1427334019]
+layout_mode = 1
+offset_right = 540.0
+offset_bottom = 540.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="topRight" unique_id=83842382]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+value = 43.0
+fill_mode = 4
+radial_initial_angle = 263.1
+nine_patch_stretch = true
+texture_under = ExtResource("6_p7vwb")
+texture_progress = ExtResource("7_ktti3")
+
+[node name="TextureRect" type="TextureRect" parent="topRight" unique_id=445402705]
+layout_mode = 2
+texture = ExtResource("8_ktti3")
+
+[node name="deathPanel" type="PanelContainer" parent="." unique_id=770152385]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7dvkv")
+
 [node name="middle" type="MarginContainer" parent="." unique_id=1240207596]
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
+offset_left = -276.0
+offset_top = -364.935
+offset_right = 276.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_left = 20
@@ -76,7 +129,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 65)
-texture = ExtResource("4_gdt2y")
+texture = ExtResource("7_cgfq5")
 stretch_mode = 4
 
 [node name="PanelContainer" type="PanelContainer" parent="middle" unique_id=2134063776]
@@ -92,7 +145,7 @@ layout_mode = 2
 [node name="Name" type="RichTextLabel" parent="middle/PanelContainer/HBoxContainer" unique_id=2034003665]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
-text = "Meursault"
+text = "!@$%&%!"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="middle/PanelContainer/HBoxContainer" unique_id=1213540168]
 custom_minimum_size = Vector2(0, 98)
@@ -100,3 +153,9 @@ layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("5_wm3ai")
 theme_override_font_sizes/normal_font_size = 8
 text = "I look up, the sun is shining the same way it did the day I killed mother. Existence is unbearably discomforting. Freedom terrifying, definitions arbitrary and fragile."
+
+[node name="player" type="AudioStreamPlayer" parent="." unique_id=110617530]
+stream = ExtResource("9_cgfq5")
+
+[node name="ChatInteraction" parent="." unique_id=2033168444 instance=ExtResource("10_7dvkv")]
+chat = Array[ExtResource("11_vdcm2")]([SubResource("Resource_vdcm2")])

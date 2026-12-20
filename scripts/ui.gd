@@ -1,5 +1,9 @@
 extends Control
 @onready var staminaBar := $bottomLeft/progressbar as TextureProgressBar
+@onready var healthBar: TextureProgressBar = $topRight/TextureProgressBar
+@onready var player: AudioStreamPlayer = $player
+@onready var death_panel: PanelContainer = $deathPanel
+
 var speaker := AudioStreamPlayer.new()
 func _ready() -> void:
 	speaker.volume_db = -5
@@ -7,6 +11,14 @@ func _ready() -> void:
 	Global.staminaChanged.connect(updateBar)
 	Global.saySomething.connect(saySomething)
 	Global.hideDialog.connect(hideDialog)
+	Global.healthChanged.connect(updateHealth)
+	Global.death.connect(death)
+@onready var chat_interaction: Node3D = $ChatInteraction
+
+func death():
+	death_panel.visible = true
+	chat_interaction.trigger()
+	
 
 var cancelWords : bool = false
 var queuedWords : Array = []
@@ -17,6 +29,8 @@ var queuedProfiles : Array = []
 var activeSpeaking : bool = false
 func updateBar(stamina):
 	staminaBar.value = stamina
+func updateHealth(health):
+	healthBar.value = health
 @onready var textBox : RichTextLabel = $middle/PanelContainer/HBoxContainer/RichTextLabel
 @onready var nameBox : RichTextLabel =  $middle/PanelContainer/HBoxContainer/Name
 @onready var portrait: TextureRect = $middle/Portrait

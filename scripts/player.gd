@@ -36,7 +36,8 @@ var lastWallNormal := Vector3.ZERO
 var jumpCount = 0
 #Sprint Cooldown in seconds
 var sprintCooldown = 1.5
-
+@onready var audioPlayer : AudioStreamPlayer = $AudioStreamPlayer
+var electricShock = preload("res://assets/electricshock.mp3")
 func _ready(): 
 	springArm.add_excluded_object(get_rid())
 	Global.cameraPivot = cameraPivot
@@ -53,6 +54,11 @@ func _physics_process(delta: float) -> void:
 	if !is_on_floor():
 		pass
 	if !Global.water.isAboveWater(self,Global.defaultDrawDepth):
+		#controlled shock
+		Global.health -= 10;
+		audioPlayer.stream = electricShock
+		audioPlayer.play()
+		Global.healthChanged.emit(Global.health)
 		global_position.y = lerp(global_position.y,Global.water.globalWaterY(self,Global.defaultDrawDepth),0.8)
 		move_and_slide()
 	if not is_on_floor() and not is_on_wall_only() and Global.water.isAboveWater(self,Global.defaultDrawDepth):

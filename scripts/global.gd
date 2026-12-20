@@ -4,10 +4,13 @@ signal staminaChanged
 var cameraPivot
 signal saySomething
 signal hideDialog
+var health = 100
 var conversationActive : bool = false
 var hasInteractedInWater : bool = false
 var names : Array = []
 @export var defaultDrawDepth = 0.35
+signal healthChanged
+signal death
 var conversation : Array = []
 var fonts : Array = []
 var sounds : Array = []
@@ -15,15 +18,20 @@ var profiles : Array = []
 var water : MeshInstance3D
 enum validChatTypes {
 	Normal,
-	Kit
+	Kit,
+	Carmen
 }
 
 func _ready() -> void:
-	pass
+	healthChanged.connect(checkDeath)
 	#queueWords("fuh","Meursault","normal","normal")
 	#queueWords("I look up, the sun is shining the same way it did the day I killed mother", "Meursault","normal","normal")
 	#queueWords("Existence is unbearably discomforting,", "Meursault","kit","kit")
 	#queueWords("Freedom terrifying, definitions arbitrary and fragile", "Meursault","normal","normal")
+
+func checkDeath():
+	if health <= 0:
+		death.emit()
 
 func queueWords(words : String, title : String, font : validChatTypes, sound : AudioStream,profile : Texture):
 	names.append(title)

@@ -334,7 +334,6 @@ directional_shadow_mode = 0
 directional_shadow_fade_start = 1.0
 
 [node name="Player" parent="." unique_id=311134080 groups=["player"] instance=ExtResource("2_kddj0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8289788, 0)
 
 [node name="world" type="Node" parent="." unique_id=1428524213]
 script = ExtResource("3_q8s1k")
@@ -411,20 +410,20 @@ transform = Transform3D(0.5, 0, 0, 0, 0.136, 0, 0, 0, 0.5, -9.451145, 1.8419112,
 mesh = SubResource("ArrayMesh_kcdy2")
 surface_material_override/0 = SubResource("ShaderMaterial_k63md")
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="bench" unique_id=2041708276]
-transform = Transform3D(0.225, 0, 0, 0, 0.225, 0, 0, 0, 0.225, -9.727465, 2.0480804, -10.011236)
-no_depth_test = true
+[node name="cecil" type="AnimatedSprite3D" parent="bench" unique_id=2041708276]
+transform = Transform3D(0.225, 0, 0, 0, 0.225, 0, 0, 0, 0.225, -9.727465, 2.175965, -9.440471)
+alpha_cut = 2
+texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_q6c7b")
 autoplay = "default"
 
-[node name="AnimatedSprite3D2" type="AnimatedSprite3D" parent="bench" unique_id=1471062787]
+[node name="sinsel" type="AnimatedSprite3D" parent="bench" unique_id=1471062787]
 transform = Transform3D(0.63, 0, 0, 0, 0.63, 0, 0, 0, 0.63, -10.969711, 2.3724422, -10.011236)
+alpha_cut = 2
 sprite_frames = SubResource("SpriteFrames_2ilni")
 animation = &"talk"
 autoplay = "talk"
 frame_progress = 0.23568976
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="bench/AnimatedSprite3D2" unique_id=1630845336]
 
 [node name="ChatInteraction" parent="bench" unique_id=2033168444 instance=ExtResource("19_q6c7b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.244001, 2.2757545, -9.723923)
