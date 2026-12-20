@@ -45,6 +45,7 @@ func converse():
 		sounds.remove_at(0)
 		profiles.remove_at(0)
 	else:
+		conversationActive = false
 		hideDialog.emit()
 
 func _input(event: InputEvent) -> void:

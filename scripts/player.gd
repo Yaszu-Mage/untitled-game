@@ -40,8 +40,15 @@ var sprintCooldown = 1.5
 func _ready(): 
 	springArm.add_excluded_object(get_rid())
 	Global.cameraPivot = cameraPivot
-
+	var plane = $"../water/waterCollision/water".mesh as PlaneMesh
+	grid_step = Vector2(
+		plane.size.x / float(plane.subdivide_width + 1) * scale.x,
+		plane.size.y / float(plane.subdivide_depth + 1) * scale.z
+		)
+@export var grid_step : Vector2
 func _physics_process(delta: float) -> void:
+	$water.global_position = Vector3(snappedf(global_position.x,grid_step.x),0.0,snappedf(global_position.z,grid_step.y))
+	$water.global_rotation = Vector3.ZERO
 	# Add the gravity.
 	if !is_on_floor():
 		pass
@@ -92,6 +99,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 	move_and_slide()
 	updateAnimation()
+	$water.global_position.y = 0
 
 func notAtLimit() -> bool:
 	if stamina > 0 and canSprint:
