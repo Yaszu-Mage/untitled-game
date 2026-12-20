@@ -508,7 +508,7 @@ script = ExtResource("1_3vyb7")
 
 [node name="UI" parent="." unique_id=102047385 instance=ExtResource("2_g2els")]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1106071167]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1106071167 groups=["player"]]
 shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="cambod" type="Node3D" parent="." unique_id=781300854]

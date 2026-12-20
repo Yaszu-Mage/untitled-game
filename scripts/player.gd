@@ -46,7 +46,10 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if !is_on_floor():
 		pass
-	if not is_on_floor() and not is_on_wall_only():
+	if !Global.water.isAboveWater(self,Global.defaultDrawDepth):
+		global_position.y = lerp(global_position.y,Global.water.globalWaterY(self,Global.defaultDrawDepth),0.8)
+		move_and_slide()
+	if not is_on_floor() and not is_on_wall_only() and Global.water.isAboveWater(self,Global.defaultDrawDepth):
 		velocity += get_gravity() * delta
 	if canSprint and !isSprinting:
 		stamina = clampf(stamina + 0.5, 0, 100)

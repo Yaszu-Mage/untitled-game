@@ -24,3 +24,13 @@ func get_height(x : float, z: float) -> float:
 	var amp : float = mat.get_shader_parameter("waveHeight")
 	var w := sin(x * freq + wave_time * speed) + sin(z * freq *0.8 + wave_time * speed * 1.3 )
 	return global_position.y + w * 0.5 * amp
+
+
+func isAboveWater(comparator : Node3D,draw_depth : float) -> bool:
+	return comparator.global_position.y >= globalWaterY(comparator,draw_depth)
+
+func distFromWater(comparator : Node3D,draw_depth : float) -> float:
+	return comparator.global_position.y - globalWaterY(comparator,draw_depth)
+
+func globalWaterY(comparator : Node3D,draw_depth : float) -> float:
+	return (global_position.y - get_height(comparator.global_position.x,comparator.global_position.z) + draw_depth)

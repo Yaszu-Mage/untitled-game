@@ -9,6 +9,8 @@ func _physics_process(delta: float) -> void:
 	updateAnimation()
 	if not is_on_floor() and not is_on_wall_only():
 		velocity += get_gravity() * delta
+	if !Global.water.isAboveWater(self,Global.defaultDrawDepth):
+		velocity.y = move_toward(velocity.y,Global.water.globalWaterY(self,Global.defaultDrawDepth),delta)
 	if navAgent.is_navigation_finished():
 		newPath()
 	var nextPosition : Vector3 = navAgent.get_next_path_position()

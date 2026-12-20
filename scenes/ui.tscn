@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dwyiqwfcdxugi" path="res://scripts/ui.gd" id="1_yev5y"]
 [ext_resource type="Texture2D" uid="uid://mihvcivhlvsd" path="res://assets/barinner.png" id="2_yev5y"]
 [ext_resource type="Texture2D" uid="uid://chre11s46gw25" path="res://assets/meursault.webp" id="4_gdt2y"]
+[ext_resource type="FontFile" uid="uid://dkif2xdhj5pu8" path="res://assets/fonts/daydream_3/daydream.otf" id="5_wm3ai"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhqgy"]
 content_margin_left = 4.0
@@ -96,4 +97,6 @@ text = "Meursault"
 [node name="RichTextLabel" type="RichTextLabel" parent="middle/PanelContainer/HBoxContainer" unique_id=1213540168]
 custom_minimum_size = Vector2(0, 98)
 layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_wm3ai")
+theme_override_font_sizes/normal_font_size = 8
 text = "I look up, the sun is shining the same way it did the day I killed mother. Existence is unbearably discomforting. Freedom terrifying, definitions arbitrary and fragile."
