@@ -41,9 +41,9 @@ var punctuationCooldown : float = 0.05
 var punctuation = [",",".","?","!","-",";"]
 var speechId : int = 0
 var fontBank = {
-	Global.validChatTypes.Normal : preload("res://assets/fonts/daydream_3/daydream.otf"),
-	Global.validChatTypes.Kit : preload("res://assets/fonts/Cat paw.ttf"),
-	Global.validChatTypes.Carmen : preload("res://assets/KiwiSoda.ttf")
+	Global.validChatTypes.Normal : load("res://assets/fonts/daydream_3/daydream.otf"),
+	Global.validChatTypes.Kit : load("res://assets/fonts/Cat paw.ttf"),
+	Global.validChatTypes.Carmen : load("res://assets/KiwiSoda.ttf")
 }
 var queue : Array[Dictionary] = [] 
 func saySomething(words : String, title : String, font : Global.validChatTypes, sound : AudioStream, profile : Texture) -> void:

@@ -2,17 +2,17 @@ name: "godot-ci export"
 on: push
 permissions:
   contents: write
-# NOTE: If your `project.godot` is at the repository root, set `PROJECT_PATH` below to ".".
 
 env:
   GODOT_VERSION: 4.8
   EXPORT_NAME: Untitled Game
   PROJECT_PATH: .
+  BLENDER_URL: https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
 
 jobs:
   export-windows:
     name: Windows Export
-    runs-on: ubuntu-24.04  # Use 24.04 with godot 4
+    runs-on: ubuntu-24.04
     container:
       image: barichello/godot-ci:4.8
     steps:
@@ -26,6 +26,32 @@ jobs:
           mkdir -v -p ~/.config/
           mv /root/.config/godot ~/.config/godot
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: Disable editor plugins in CI
+        run: sed -i '/^\[editor_plugins\]/,/^$/d' "$PROJECT_PATH/project.godot"
+      - name: Install Blender
+        run: |
+          apt-get update
+          apt-get install -y wget xz-utils libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          wget -q "$BLENDER_URL" -O blender.tar.xz
+          mkdir -p /opt/blender
+          tar -xf blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version
+      - name: Point Godot at Blender
+        run: |
+          mkdir -p ~/.config/godot
+          for f in editor_settings-4.tres editor_settings-4.8.tres; do
+            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/import/blender/blender_path = "/opt/blender/blender"\n' > ~/.config/godot/$f
+          done
+      - name: Import assets
+        run: |
+          cd $PROJECT_PATH
+          godot --headless --import || true
+          godot --headless --import || true
+      - name: Check imports
+        run: |
+          cd $PROJECT_PATH
+          ls .godot/imported | grep -q "electricshock" || { echo "::error::Assets were not imported"; exit 1; }
+          ls .godot/imported | grep -q "\.blend" || echo "::warning::No .blend files were imported"
       - name: Windows Build
         run: |
           mkdir -v -p build/windows
@@ -40,7 +66,7 @@ jobs:
 
   export-linux:
     name: Linux Export
-    runs-on: ubuntu-24.04  # Use 24.04 with godot 4
+    runs-on: ubuntu-24.04
     container:
       image: barichello/godot-ci:4.8
     steps:
@@ -53,8 +79,31 @@ jobs:
           mkdir -v -p ~/.local/share/godot/export_templates/
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
       - name: Disable editor plugins in CI
+        run: sed -i '/^\[editor_plugins\]/,/^$/d' "$PROJECT_PATH/project.godot"
+      - name: Install Blender
         run: |
-          sed -i '/^\[editor_plugins\]/,/^$/d' "$PROJECT_PATH/project.godot"
+          apt-get update
+          apt-get install -y wget xz-utils libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          wget -q "$BLENDER_URL" -O blender.tar.xz
+          mkdir -p /opt/blender
+          tar -xf blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version
+      - name: Point Godot at Blender
+        run: |
+          mkdir -p ~/.config/godot
+          for f in editor_settings-4.tres editor_settings-4.8.tres; do
+            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/import/blender/blender_path = "/opt/blender/blender"\n' > ~/.config/godot/$f
+          done
+      - name: Import assets
+        run: |
+          cd $PROJECT_PATH
+          godot --headless --import || true
+          godot --headless --import || true
+      - name: Check imports
+        run: |
+          cd $PROJECT_PATH
+          ls .godot/imported | grep -q "electricshock" || { echo "::error::Assets were not imported"; exit 1; }
+          ls .godot/imported | grep -q "\.blend" || echo "::warning::No .blend files were imported"
       - name: Linux Build
         run: |
           mkdir -v -p build/linux
@@ -69,7 +118,7 @@ jobs:
 
   export-web:
     name: Web Export
-    runs-on: ubuntu-24.04  # Use 24.04 with godot 4
+    runs-on: ubuntu-24.04
     container:
       image: barichello/godot-ci:4.8
     steps:
@@ -81,10 +130,32 @@ jobs:
         run: |
           mkdir -v -p ~/.local/share/godot/export_templates/
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: Disable editor plugins in CI
+        run: sed -i '/^\[editor_plugins\]/,/^$/d' "$PROJECT_PATH/project.godot"
+      - name: Install Blender
+        run: |
+          apt-get update
+          apt-get install -y wget xz-utils libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          wget -q "$BLENDER_URL" -O blender.tar.xz
+          mkdir -p /opt/blender
+          tar -xf blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version
+      - name: Point Godot at Blender
+        run: |
+          mkdir -p ~/.config/godot
+          for f in editor_settings-4.tres editor_settings-4.8.tres; do
+            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/import/blender/blender_path = "/opt/blender/blender"\n' > ~/.config/godot/$f
+          done
       - name: Import assets
         run: |
           cd $PROJECT_PATH
-          godot --headless --import || true   
+          godot --headless --import || true
+          godot --headless --import || true
+      - name: Check imports
+        run: |
+          cd $PROJECT_PATH
+          ls .godot/imported | grep -q "electricshock" || { echo "::error::Assets were not imported"; exit 1; }
+          ls .godot/imported | grep -q "\.blend" || echo "::warning::No .blend files were imported"
       - name: Web Build
         run: |
           mkdir -v -p build/web
@@ -102,5 +173,5 @@ jobs:
       - name: Deploy to GitHub Pages 🚀
         uses: JamesIves/github-pages-deploy-action@releases/v4
         with:
-          branch: gh-pages # The branch the action should deploy to.
-          folder: build/web # The folder the action should deploy.
+          branch: gh-pages
+          folder: build/web

@@ -39,7 +39,7 @@ var jumpCount = 0
 #Sprint Cooldown in seconds
 var sprintCooldown = 1.5
 @onready var audioPlayer : AudioStreamPlayer = $AudioStreamPlayer
-var electricShock = preload("res://assets/electricshock.mp3")
+var electricShock = load("res://assets/electricshock.mp3")
 func _ready(): 
 	springArm.add_excluded_object(get_rid())
 	Global.cameraPivot = cameraPivot
