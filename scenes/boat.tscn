@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://djh3431hpimx4"]
 
 [ext_resource type="Script" uid="uid://dcgisxcuh23vv" path="res://scripts/boat.gd" id="1_lw6pk"]
-[ext_resource type="PackedScene" uid="uid://dobe27yq5owdl" path="res://scenes/interaction.tscn" id="4_evv4r"]
+[ext_resource type="PackedScene" uid="uid://dv7bjitdgpkpb" path="res://scenes/sit_interaction.tscn" id="4_evv4r"]
 [ext_resource type="Shader" uid="uid://bt3b4kdre3ew6" path="res://shaders/wood.gdshader" id="10_62oeg"]
 [ext_resource type="Shader" uid="uid://724giokrk2ku" path="res://shaders/rope.gdshader" id="11_xy6om"]
 
@@ -496,6 +496,4 @@ shape = SubResource("ConvexPolygonShape3D_fsggc")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.4358914, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_lw6pk")
 
-[node name="Interaction" parent="." unique_id=780064051 node_paths=PackedStringArray("triggerNode") instance=ExtResource("4_evv4r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27011216, 0.68389547, 0)
-triggerNode = NodePath("..")
+[node name="sit_interaction" parent="." unique_id=1795732676 instance=ExtResource("4_evv4r")]

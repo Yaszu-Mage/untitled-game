@@ -3,6 +3,8 @@ extends CharacterBody3D
 
 @onready var camera := $cambod/SpringArm3D/Camera3D as Camera3D
 @onready var cameraPivot := $cambod as Node3D
+@onready var camDist: SpringArm3D = $cambod/SpringArm3D
+
 @onready var springArm := $cambod/SpringArm3D as SpringArm3D
 @onready var mesh := $MeshInstance3D as MeshInstance3D
 @onready var collisionShape := $CollisionShape3D as CollisionShape3D
@@ -71,7 +73,13 @@ func death():
 	dead = true
 	audioPlayer.stop()
 @export var grid_step : Vector2
+@export var cameraBoatDistance = 20.0
+@export var cameraNormalDistance = 3.0
 func _physics_process(delta: float) -> void:
+	if Global.playerIsinBoat and camDist.spring_length != cameraBoatDistance:
+		camDist.spring_length = lerpf(camDist.spring_length,cameraBoatDistance,0.5)
+	elif Global.playerIsinBoat == false and camDist.spring_length != cameraNormalDistance:
+		camDist.spring_length = lerpf(camDist.spring_length,cameraNormalDistance,0.5)
 	if disabled == true:
 		self.global_position = holdPosition
 		holdPosition = holdNode.global_position

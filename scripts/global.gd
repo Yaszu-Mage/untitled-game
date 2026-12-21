@@ -17,6 +17,7 @@ var sounds : Array = []
 var profiles : Array = []
 var water : MeshInstance3D
 var player : Node3D
+var playerIsinBoat = false
 enum validChatTypes {
 	Normal,
 	Kit,
