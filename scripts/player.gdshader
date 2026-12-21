@@ -35,8 +35,11 @@ void vertex() {
 }
 
 float linerarizeDepth(float raw, vec2 screen_uv, mat4 inv_proj) {
-	vec3 ndc = vec3(screen_uv * 2.0 -1.0, raw);
-	vec4 view = inv_proj * vec4(ndc,1.0);
+	vec3 ndc = vec3(screen_uv * 2.0 - 1.0, raw);
+#ifdef RENDERER_COMPATIBILITY
+	ndc.z = raw * 2.0 - 1.0;
+#endif
+	vec4 view = inv_proj * vec4(ndc, 1.0);
 	view.xyz /= view.w;
 	return -view.z;
 }

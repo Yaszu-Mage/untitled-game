@@ -73,7 +73,7 @@ func death():
 	dead = true
 	audioPlayer.stop()
 @export var grid_step : Vector2
-@export var cameraBoatDistance = 20.0
+@export var cameraBoatDistance = 10.0
 @export var cameraNormalDistance = 3.0
 func _physics_process(delta: float) -> void:
 	if Global.playerIsinBoat and camDist.spring_length != cameraBoatDistance:
