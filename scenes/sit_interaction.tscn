@@ -32,6 +32,7 @@ transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.2633227, 0, 0)
 visible = false
 billboard = 1
 no_depth_test = true
+alpha_cut = 2
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_7varp")
 autoplay = "default"

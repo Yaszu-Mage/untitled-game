@@ -18,7 +18,7 @@ func _physics_process(delta: float) -> void:
 			var input_dir := Input.get_vector("left", "right", "up", "down")
 			rotate_y(-input_dir.x * TURN_SPEED * delta)
 			
-			target_velocity = global_transform.basis.z * input_dir.y * SPEED
+			target_velocity = -global_transform.basis.x * -input_dir.y * SPEED
 		print("player in boat")
 	else:
 		Global.playerIsinBoat = false

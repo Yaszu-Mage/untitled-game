@@ -83,12 +83,16 @@ func _physics_process(delta: float) -> void:
 	if disabled == true:
 		self.global_position = holdPosition
 		holdPosition = holdNode.global_position
+		if Global.playerIsinBoat:
+			$water.global_position = Vector3(snappedf(holdPosition.x,grid_step.x),0.0,snappedf(holdPosition.z,grid_step.y))
+			$water.global_rotation = Vector3.ZERO
 		return
+	$water.global_position = Vector3(snappedf(global_position.x,grid_step.x),0.0,snappedf(global_position.z,grid_step.y))
+	$water.global_rotation = Vector3.ZERO
 	if dead:
 		self.global_position = Vector3(1000,1000,1000)
 		audioPlayer.stop()
-	$water.global_position = Vector3(snappedf(global_position.x,grid_step.x),0.0,snappedf(global_position.z,grid_step.y))
-	$water.global_rotation = Vector3.ZERO
+	
 	# Add the gravity.
 	if !is_on_floor():
 		pass
