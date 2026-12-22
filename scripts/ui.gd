@@ -144,6 +144,8 @@ func showDialog():
 	$middle.visible = true
 	$middle/Portrait.visible = true
 	$middle/PanelContainer.visible = true
+	
+var hasDialogFinished = 0
 func hideDialog():
 	$middle.visible = false
 	$middle/Portrait.visible = false
@@ -152,3 +154,10 @@ func hideDialog():
 	speechId += 1
 	queue.clear()
 	portrait.visible = false
+	if Global.isDead:
+		hasDialogFinished += 1
+@onready var dead_nova: TextureRect = $deadNova
+
+func _process(delta: float) -> void:
+	if hasDialogFinished == 2 and dead_nova.modulate != Color(1,1,1,1):
+		dead_nova.modulate = Color(1,1,1,lerp(dead_nova.modulate.a,1.0,0.2))

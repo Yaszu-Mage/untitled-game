@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://c0yrb45u4u44n" path="res://assets/givenAssets/10-30-2026-1132-0001.png" id="13_qsv74"]
 [ext_resource type="Texture2D" uid="uid://ck1vyiqw2gqou" path="res://assets/givenAssets/10-30-2026-1132-0007.png" id="14_cof4p"]
 [ext_resource type="Texture2D" uid="uid://ixfuc355dj1s" path="res://assets/Hand_Cosmetic_Default.png" id="14_h1mc3"]
+[ext_resource type="Texture2D" uid="uid://dfgjuf1y6nttx" path="res://assets/dead.png" id="16_cof4p"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
 bg_color = Color(0, 0, 0, 1)
@@ -221,3 +222,15 @@ stream = ExtResource("9_cgfq5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2000, 2000, 2000)
 chat = Array[ExtResource("11_vdcm2")]([SubResource("Resource_vdcm2"), SubResource("Resource_8k7j3"), SubResource("Resource_6rmj2"), SubResource("Resource_qsv74"), SubResource("Resource_h1mc3"), SubResource("Resource_cof4p"), SubResource("Resource_vsj0x")])
 disabled = true
+
+[node name="deadNova" type="TextureRect" parent="." unique_id=1651975018]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 405.0
+offset_top = 118.0
+offset_right = 1605.0
+offset_bottom = 1318.0
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("16_cof4p")
+expand_mode = 2
+stretch_mode = 4

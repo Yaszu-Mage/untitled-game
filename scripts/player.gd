@@ -50,6 +50,7 @@ func _ready():
 		)
 	Global.death.connect(death)
 	Global.player = self
+	$water.visible = true
 var disabled = false
 var holdPosition = Vector3.ZERO
 var holdNode
@@ -76,6 +77,7 @@ func death():
 @export var cameraBoatDistance = 10.0
 @export var cameraNormalDistance = 3.0
 func _physics_process(delta: float) -> void:
+	
 	if Global.playerIsinBoat and camDist.spring_length != cameraBoatDistance:
 		camDist.spring_length = lerpf(camDist.spring_length,cameraBoatDistance,0.5)
 	elif Global.playerIsinBoat == false and camDist.spring_length != cameraNormalDistance:

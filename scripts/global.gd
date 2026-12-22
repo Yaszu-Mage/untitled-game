@@ -30,13 +30,14 @@ func _ready() -> void:
 	#queueWords("I look up, the sun is shining the same way it did the day I killed mother", "Meursault","normal","normal")
 	#queueWords("Existence is unbearably discomforting,", "Meursault","kit","kit")
 	#queueWords("Freedom terrifying, definitions arbitrary and fragile", "Meursault","normal","normal")
-
+var isDead = false
 func checkDeath(health):
 	
 	if health <= 0:
 		print("killed")
 		await get_tree().create_timer(0.3).timeout
 		death.emit()
+		isDead = true
 
 func queueWords(words : String, title : String, font : validChatTypes, sound : AudioStream,profile : Texture):
 	names.append(title)
