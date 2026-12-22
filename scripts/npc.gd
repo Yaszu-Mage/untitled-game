@@ -47,8 +47,12 @@ func updateAnimation() -> void:
 	if keepFrame:
 		sprite.set_frame_and_progress(frame, progress)
 	
-
+var waiting = false
 func newPath():
-	await get_tree().create_timer(randi_range(1,10)).timeout
-	targetPosition = Vector3(randi_range(-32,32),global_position.y,randi_range(-32,32))
+	if waiting:
+		return
+	waiting = true
+	await get_tree().create_timer(randi_range(1, 10)).timeout
+	targetPosition = Vector3(randi_range(-32, 32), global_position.y, randi_range(-32, 32))
 	navAgent.target_position = targetPosition
+	waiting = false

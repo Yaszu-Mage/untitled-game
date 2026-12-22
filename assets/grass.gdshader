@@ -19,23 +19,23 @@ float random(vec2 uv) {
 void fragment() {
 	vec3 world_pos = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 noise = texture(noiseText,UV).rgb;
-	if (world_pos.y >= sandThreshold) {
-		vec3 col = mix(grassColor.rgb * noise,grassColor.rgb,0.2); 
-		ALBEDO = col;
-	} else if (world_pos.y >= seaGroundThreshold) {
-		vec3 col = mix(sandColor.rgb * noise,sandColor.rgb,0.6);
-		//vec3 col = mix(mix(sandColor.rgb,texture(noiseText,UV).rgb,0.2),sandColor.rgb,0.8);
-		ALBEDO = col;
-	} else {
-		vec3 seaFloor = texture(seaGround,UV* UVSCALE).rgb;
-		vec3 seaFloorNormal = texture(seaGroundNormal,UV* UVSCALE).rgb;
-		vec3 seaFloorORM = texture(seaGroundORM,UV* UVSCALE).rgb;
-		ALBEDO = seaFloor;
-		NORMAL = seaFloorNormal;
-		AO = seaFloorORM.r;
-		ROUGHNESS = seaFloorORM.g;
-		METALLIC = seaFloorORM.b;
-	}
+	//if (world_pos.y >= sandThreshold) {
+	//	vec3 col = mix(grassColor.rgb * noise,grassColor.rgb,0.2); 
+	//	ALBEDO = col;
+	//} else if (world_pos.y >= seaGroundThreshold) {
+	//	vec3 col = mix(sandColor.rgb * noise,sandColor.rgb,0.6);
+	//	//vec3 col = mix(mix(sandColor.rgb,texture(noiseText,UV).rgb,0.2),sandColor.rgb,0.8);
+	//	ALBEDO = col;
+	//} else {
+	//	vec3 seaFloor = texture(seaGround,UV* UVSCALE).rgb;
+	//	vec3 seaFloorNormal = texture(seaGroundNormal,UV* UVSCALE).rgb;
+	//	vec3 seaFloorORM = texture(seaGroundORM,UV* UVSCALE).rgb;
+	//	ALBEDO = seaFloor;
+	//	NORMAL = seaFloorNormal;
+	//	AO = seaFloorORM.r;
+	//	ROUGHNESS = seaFloorORM.g;
+	//	METALLIC = seaFloorORM.b;
+	//}
 	float g = smoothstep(sandThreshold - biomeBlendThreshold, sandThreshold + biomeBlendThreshold, world_pos.y);
 	float s = smoothstep(seaGroundThreshold - biomeBlendThreshold, seaGroundThreshold + biomeBlendThreshold, world_pos.y);
 	vec3 grass = mix(grassColor.rgb * noise, grassColor.rgb, 0.2);

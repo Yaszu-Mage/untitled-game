@@ -53,8 +53,9 @@ func _ready() -> void:
 	gen()
 
 func gen():
-	if not is_node_ready():
-		return
+	if Engine.is_editor_hint():
+		if not is_node_ready():
+			return
 
 	var img: Image = null
 	if heightmap:
