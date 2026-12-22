@@ -51,6 +51,8 @@ func _ready():
 	Global.death.connect(death)
 	Global.player = self
 	$water.visible = true
+	if OS.has_feature("web"):
+		camera.far = 25
 var disabled = false
 var holdPosition = Vector3.ZERO
 var holdNode
