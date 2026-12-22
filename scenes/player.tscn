@@ -531,9 +531,9 @@ shader_parameter/wave_time = 0.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_60mlk"]
 material = SubResource("ShaderMaterial_4r5pv")
-size = Vector2(160, 160)
-subdivide_width = 10
-subdivide_depth = 10
+size = Vector2(300, 300)
+subdivide_width = 20
+subdivide_depth = 20
 
 [node name="Player" type="CharacterBody3D" unique_id=311134080]
 script = ExtResource("1_3vyb7")
@@ -551,6 +551,7 @@ spring_length = 3.0
 
 [node name="Camera3D" type="Camera3D" parent="cambod/SpringArm3D" unique_id=1788778096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.196839, 4.6434045)
+far = 100.0
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=251892475]
 emitting = false
