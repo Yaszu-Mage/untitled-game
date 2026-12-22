@@ -578,6 +578,7 @@ process_material = SubResource("ParticleProcessMaterial_3v2ag")
 draw_pass_1 = SubResource("QuadMesh_jej6c")
 
 [node name="water" type="Area3D" parent="." unique_id=800260995]
+visible = false
 
 [node name="waterCollision" type="CollisionShape3D" parent="water" unique_id=2113892466]
 shape = SubResource("WorldBoundaryShape3D_a8ls1")
