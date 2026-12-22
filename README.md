@@ -22,6 +22,22 @@ Have fun!!!
 FYI for reviewer, this project is unfinished, I will be shipping weekly with major updates :D
 Also AI was lightly used for debugging the github actions that thing is evil :( otherwise no AI use
 
+
+UPDATES
+  SHIP 1:
+   Boat mechanic
+   Changed Water shader to allow for it to be infinite + stylized a bit
+   Made Ocean Infinite
+   Added New Dialog Mechanic (Easy Dialog Additions + Chat interaction manager)
+   Removed !@#!@#!
+   Added Death Mechanic
+   Added Health Mechanic
+   Added Buoyancy
+   Added land generation for a height map
+   Added DEMOS Accessible within the RELEASES
+**REVIEWER, PLEASE PLAY ONE OF THE DOWNLOADABLE RELEASED, THEY RUN AND LOOK SIGNIFICANTLY BETTER. THE WEB RELEASE IS MEANT FOR PEOPLE WHO *NEED* IT! **
+
+
 PLEASE NOTE SOME OF THE LAPSES INCLUDE MATERIALS THAT HAVEN'T BEEN ADDED YET OR MODELS THAT I HAVEN'T ADDED YET
 
 TO MOVE ON THE BROWSER RELEASE PRESS ALT THEN USE WASD
