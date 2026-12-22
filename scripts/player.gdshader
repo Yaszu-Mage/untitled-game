@@ -77,9 +77,8 @@ void fragment() {
 	float edgeDist = distance(world_pos.xz,CAMERA_POSITION_WORLD.xz);
 	float fade = smoothstep(fadeStart, fadeEnd, edgeDist);
 	
-	ALBEDO = col * (1.0-fade);
-	EMISSION = horizonColor.rgb * fade;
-	SPECULAR = mix(0.6,0.0,fade);
+	ALBEDO = col;
+	SPECULAR = 0.6;
 	ROUGHNESS = 0.1;
 }
 

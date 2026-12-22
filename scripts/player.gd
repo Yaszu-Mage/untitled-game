@@ -53,6 +53,9 @@ func _ready():
 	$water.visible = true
 	if OS.has_feature("web"):
 		camera.far = 25
+	var env := get_world_3d().environment
+	env.fog_depth_begin = camera.far * 0.4
+	env.fog_depth_end = camera.far * 0.9
 var disabled = false
 var holdPosition = Vector3.ZERO
 var holdNode

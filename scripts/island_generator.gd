@@ -101,7 +101,7 @@ func gen():
 			vtx.call(x + 1, z); vtx.call(x + 1, z + 1); vtx.call(x, z + 1)
 	st.generate_normals()
 	mesh = st.commit()
-	collision.shape = mesh.create_trimesh_shape()
+	#collision.shape = mesh.create_trimesh_shape()
 	global_position = Vector3(0, -5, 0)
 
 func sample(img: Image, u: float, v: float) -> float:
