@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://8ygp472vwi8k"]
+
+[ext_resource type="Shader" uid="uid://cvlp6okn6mqrc" path="res://shaders/mainMenuBackground.gdshader" id="1_3d1i7"]
+[ext_resource type="Texture2D" uid="uid://dd52hq3pwg6fm" path="res://assets/stolenAssets/10-29-2026-1434.png" id="2_48ign"]
+[ext_resource type="Texture2D" uid="uid://be5nvlwj4mtgw" path="res://assets/stolenAssets/logo.webp" id="3_48ign"]
+[ext_resource type="Script" uid="uid://c6yxtxtdfbcfu" path="res://scripts/hahafunnycoolbackground.gd" id="4_clbkb"]
+[ext_resource type="Theme" uid="uid://b5gvqs624evuq" path="res://assets/themes/voyageTheme.tres" id="5_7nrmo"]
+[ext_resource type="Texture2D" uid="uid://nqssnkv5v8rr" path="res://assets/stolenAssets/looking-491db837-ezgif.com-gif-to-sprite-converter.png" id="6_clbkb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6xu2e"]
+shader = ExtResource("1_3d1i7")
+shader_parameter/zoom = 0.31500001170262004
+shader_parameter/dye = Color(0.12941177, 0.101960786, 0.18039216, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldpc3"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(0, 0, 900, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y35fp"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(900, 0, 900, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dj72i"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(1800, 0, 900, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6b2wv"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(2700, 0, 900, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tov5d"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(3600, 0, 900, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epn8x"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(0, 450, 900, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt84v"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(900, 450, 900, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lam2r"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(1800, 450, 900, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amia2"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(2700, 450, 900, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25e00"]
+atlas = ExtResource("6_clbkb")
+region = Rect2(3600, 450, 900, 450)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7nrmo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldpc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y35fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dj72i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6b2wv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tov5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epn8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vt84v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lam2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amia2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25e00")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Control" type="Control" unique_id=1296199443]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=201740296]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_7nrmo")
+
+[node name="blagh" type="TextureRect" parent="Panel" unique_id=1656758192 node_paths=PackedStringArray("panel")]
+material = SubResource("ShaderMaterial_6xu2e")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_7nrmo")
+texture = ExtResource("2_48ign")
+expand_mode = 2
+stretch_mode = 1
+script = ExtResource("4_clbkb")
+panel = NodePath("..")
+
+[node name="Logo" type="MarginContainer" parent="." unique_id=1971659049]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -229.5
+offset_right = 229.5
+offset_bottom = 281.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 96
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Logo" unique_id=1264972576]
+layout_mode = 2
+theme = ExtResource("5_7nrmo")
+
+[node name="MarginContainer2" type="MarginContainer" parent="Logo/VBoxContainer" unique_id=771795948]
+custom_maximum_size = Vector2(379.58, -1)
+layout_mode = 2
+theme_override_constants/margin_top = -70
+
+[node name="TextureRect" type="TextureRect" parent="Logo/VBoxContainer/MarginContainer2" unique_id=468666753]
+custom_maximum_size = Vector2(378.61, 256)
+layout_mode = 2
+texture = ExtResource("3_48ign")
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="Logo/VBoxContainer" unique_id=451706280]
+custom_maximum_size = Vector2(379.58, -1)
+layout_mode = 2
+theme_override_constants/margin_top = -70
+
+[node name="PanelContainer" type="PanelContainer" parent="Logo/VBoxContainer/MarginContainer" unique_id=764411012]
+layout_mode = 2
+theme = ExtResource("5_7nrmo")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Logo/VBoxContainer/MarginContainer/PanelContainer" unique_id=1559252910]
+custom_minimum_size = Vector2(43.995, 80.005)
+layout_mode = 2
+theme = ExtResource("5_7nrmo")
+text = "The Real Game 
+ Created by Yaszu :D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="Logo/VBoxContainer" unique_id=2063733314]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Sail" type="Button" parent="Logo/VBoxContainer/MarginContainer3" unique_id=2109167404]
+custom_minimum_size = Vector2(256, 32)
+layout_mode = 2
+theme = ExtResource("5_7nrmo")
+text = "Sail"
+
+[node name="Options" type="Button" parent="Logo/VBoxContainer" unique_id=1595823125]
+custom_minimum_size = Vector2(256, 32)
+layout_mode = 2
+theme = ExtResource("5_7nrmo")
+text = "Options"
+
+[node name="Quit" type="Button" parent="Logo/VBoxContainer" unique_id=312821206]
+custom_minimum_size = Vector2(256, 32)
+layout_mode = 2
+theme = ExtResource("5_7nrmo")
+text = "Quit"
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=184346260]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.5
+offset_top = -40.0
+offset_right = 177.5
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 99
+theme_override_constants/margin_top = 48
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1916024149]
+position = Vector2(1013, 511.00003)
+scale = Vector2(0.695, 0.695)
+sprite_frames = SubResource("SpriteFrames_7nrmo")
+autoplay = "default"
+frame_progress = 0.721266

@@ -1,0 +1,56 @@
+[gd_resource type="Theme" format=3 uid="uid://b5gvqs624evuq"]
+
+[ext_resource type="FontFile" uid="uid://cv7jf53x3u83l" path="res://assets/stolenAssets/balsamiq-sans-bold-latin-58155ccf.woff2" id="1_1da0i"]
+[ext_resource type="AudioStream" uid="uid://btphoifwmvh83" path="res://assets/SwordSwing1.wav" id="2_qxdm7"]
+[ext_resource type="AudioStream" uid="uid://bp3iwi2onlcfe" path="res://assets/Blip7.wav" id="3_2k7f7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7wge"]
+bg_color = Color(0.18039216, 0.14901961, 0.23921569, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7nrmo"]
+bg_color = Color(0.35359296, 0.30188197, 0.45161438, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1da0i"]
+bg_color = Color(0.05882353, 0.03137255, 0.101960786, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 12
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1da0i"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[resource]
+Button/fonts/font = ExtResource("1_1da0i")
+Button/sounds/hover_sound = ExtResource("2_qxdm7")
+Button/sounds/pressed_sound = ExtResource("3_2k7f7")
+Button/styles/hover = SubResource("StyleBoxFlat_l7wge")
+Button/styles/normal = SubResource("StyleBoxFlat_l7wge")
+Button/styles/pressed = SubResource("StyleBoxFlat_7nrmo")
+HBoxContainer/constants/separation = 97
+Panel/styles/panel = SubResource("StyleBoxFlat_1da0i")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_1da0i")
+RichTextLabel/font_sizes/normal_font_size = 24
+RichTextLabel/fonts/normal_font = ExtResource("1_1da0i")
+RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_1da0i")
+VBoxContainer/constants/separation = 22
