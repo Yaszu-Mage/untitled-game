@@ -695,4 +695,4 @@ position = Vector2(1013, 511.00003)
 scale = Vector2(0.695, 0.695)
 sprite_frames = SubResource("SpriteFrames_7nrmo")
 autoplay = "default"
-frame_progress = 0.6913379
+frame_progress = 0.45217985

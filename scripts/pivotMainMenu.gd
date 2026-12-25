@@ -26,8 +26,6 @@ func _fit_ship() -> void:
 	var box: AABB = meshes[0].global_transform * meshes[0].get_aabb()
 	for mesh in meshes:
 		box = box.merge(mesh.global_transform * mesh.get_aabb())
-
-	# Orbit the middle of the ship, and fit a sphere around it on screen
 	global_position = box.get_center()
 	var size := get_viewport().get_visible_rect().size
 	var half_v := deg_to_rad(camera.fov) / 2.0

@@ -16,6 +16,16 @@
 [ext_resource type="Texture2D" uid="uid://ck1vyiqw2gqou" path="res://assets/givenAssets/10-30-2026-1132-0007.png" id="14_cof4p"]
 [ext_resource type="Texture2D" uid="uid://ixfuc355dj1s" path="res://assets/Hand_Cosmetic_Default.png" id="14_h1mc3"]
 [ext_resource type="Texture2D" uid="uid://dfgjuf1y6nttx" path="res://assets/dead.png" id="16_cof4p"]
+[ext_resource type="Theme" uid="uid://b5gvqs624evuq" path="res://assets/themes/voyageTheme.tres" id="17_rlppe"]
+[ext_resource type="Shader" uid="uid://cvlp6okn6mqrc" path="res://shaders/mainMenuBackground.gdshader" id="18_ycmcx"]
+[ext_resource type="Texture2D" uid="uid://dd52hq3pwg6fm" path="res://assets/stolenAssets/10-29-2026-1434.png" id="19_kupmu"]
+[ext_resource type="Script" uid="uid://c6yxtxtdfbcfu" path="res://scripts/hahafunnycoolbackground.gd" id="20_catpy"]
+[ext_resource type="Texture2D" uid="uid://c7hgeinfx6b7y" path="res://assets/stolenAssets/10-30-2026-1132-0008.png" id="21_gglip"]
+[ext_resource type="Texture2D" uid="uid://d1tndokiv04yc" path="res://assets/stolenAssets/10-23-2026-1503.png" id="22_kupmu"]
+[ext_resource type="Texture2D" uid="uid://b0y3s8raxihur" path="res://assets/stolenAssets/10-22-2026-1232.png" id="23_41akx"]
+[ext_resource type="Texture2D" uid="uid://ronv7noyvbme" path="res://assets/stolenAssets/10-23-2026-1503-1.png" id="24_sesyt"]
+[ext_resource type="Texture2D" uid="uid://bgfd22tj2hcds" path="res://assets/stolenAssets/log-on-a1c156bc.webp" id="25_gglip"]
+[ext_resource type="Texture2D" uid="uid://bgqhx62tb7kex" path="res://assets/stolenAssets/casette.webp" id="26_0tsab"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
 bg_color = Color(0, 0, 0, 1)
@@ -99,6 +109,19 @@ script = ExtResource("11_vdcm2")
 profile = ExtResource("14_h1mc3")
 sound = ExtResource("9_cgfq5")
 metadata/_custom_type_script = "uid://b5nwcqw2sglbo"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_41akx"]
+shader = ExtResource("18_ycmcx")
+shader_parameter/zoom = 0.31500001170262004
+shader_parameter/dye = Color(0.12941177, 0.101960786, 0.18039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1iqi6"]
+bg_color = Color(0.2554479, 0.18060985, 0.37160727, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 12
 
 [node name="UI" type="Control" unique_id=102047385]
 layout_mode = 3
@@ -233,4 +256,240 @@ offset_bottom = 1318.0
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("16_cof4p")
 expand_mode = 2
+stretch_mode = 4
+
+[node name="fullBox" type="MarginContainer" parent="." unique_id=1961001965]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Panel" type="Panel" parent="fullBox" unique_id=1602441215]
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+
+[node name="blagh" type="TextureRect" parent="fullBox/Panel" unique_id=1958310895 node_paths=PackedStringArray("panel")]
+material = SubResource("ShaderMaterial_41akx")
+layout_mode = 0
+offset_right = 1072.0
+offset_bottom = 568.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("17_rlppe")
+texture = ExtResource("19_kupmu")
+expand_mode = 2
+stretch_mode = 1
+script = ExtResource("20_catpy")
+panel = NodePath("..")
+
+[node name="Buttons" type="MarginContainer" parent="fullBox" unique_id=357353366]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/margin_top = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="fullBox/Buttons" unique_id=1469487522]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("17_rlppe")
+theme_override_constants/separation = 40
+
+[node name="Inventory" type="Button" parent="fullBox/Buttons/HBoxContainer" unique_id=1146224007]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+text = "Inventory"
+
+[node name="Save" type="Button" parent="fullBox/Buttons/HBoxContainer" unique_id=1901357272]
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+text = "Save"
+
+[node name="Load" type="Button" parent="fullBox/Buttons/HBoxContainer" unique_id=331615704]
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+text = "Load"
+
+[node name="Options" type="Button" parent="fullBox/Buttons/HBoxContainer" unique_id=1594706426]
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+text = "Options"
+
+[node name="Quit" type="Button" parent="fullBox/Buttons/HBoxContainer" unique_id=214256571]
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+text = "Quit"
+
+[node name="NovaStatus" type="MarginContainer" parent="fullBox" unique_id=2059275367]
+custom_minimum_size = Vector2(256, 256)
+custom_maximum_size = Vector2(256, 256)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/margin_right = -83
+
+[node name="TextureRect" type="TextureRect" parent="fullBox/NovaStatus" unique_id=27803231]
+custom_minimum_size = Vector2(256, 256)
+custom_maximum_size = Vector2(256, 256)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("21_gglip")
+expand_mode = 4
+stretch_mode = 4
+flip_h = true
+
+[node name="MarginContainer" type="MarginContainer" parent="fullBox" unique_id=1772765541]
+custom_minimum_size = Vector2(740, 420)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Panel" type="PanelContainer" parent="fullBox/MarginContainer" unique_id=1090334307]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1iqi6")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="fullBox/MarginContainer/Panel" unique_id=470809848]
+layout_mode = 2
+
+[node name="TopBar" type="MarginContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer" unique_id=1589507846]
+custom_minimum_size = Vector2(32, 48.79)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/HBoxContainer/TopBar" unique_id=1996491067]
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+text = "Inventory"
+
+[node name="MarginContainer" type="MarginContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer" unique_id=601058857]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer" unique_id=1378103242]
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_constants/separation = 10
+
+[node name="ItemName" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer" unique_id=347074603]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_constants/separation = 10
+
+[node name="Title" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer/ItemName" unique_id=2082676513]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+theme = ExtResource("17_rlppe")
+text = "Bucket"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer/ItemName" unique_id=563686626]
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 18
+
+[node name="SubViewport" type="SubViewport" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer/ItemName/SubViewportContainer" unique_id=921751088]
+size = Vector2i(128, 128)
+
+[node name="Description" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer/ItemName" unique_id=2038468428]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+theme = ExtResource("17_rlppe")
+theme_override_font_sizes/normal_font_size = 12
+text = "\"This is a bucket, dear god. There's more, no...\""
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ItemList" type="GridContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer" unique_id=426608401]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 3
+theme = ExtResource("17_rlppe")
+
+[node name="SillyPeople" type="Control" parent="." unique_id=1223258462]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AnnieSticker" type="TextureRect" parent="SillyPeople" unique_id=467595245]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1021.00006
+offset_top = 59.0
+offset_right = 1085.0
+offset_bottom = 123.0
+rotation = 0.2565634
+pivot_offset = Vector2(32, 32)
+texture = ExtResource("22_kupmu")
+
+[node name="Nova Sticker" type="TextureRect" parent="SillyPeople" unique_id=1437878588]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1041.0
+offset_top = 119.00001
+offset_right = 1105.0
+offset_bottom = 183.0
+rotation = 0.12915437
+pivot_offset = Vector2(32, 32)
+texture = ExtResource("23_41akx")
+
+[node name="CecilSticker" type="TextureRect" parent="SillyPeople" unique_id=1355645615]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 954.0
+offset_top = 56.000008
+offset_right = 1018.0
+offset_bottom = 120.00001
+rotation = 0.12915437
+pivot_offset = Vector2(32, 32)
+texture = ExtResource("24_sesyt")
+
+[node name="LogOn" type="TextureRect" parent="SillyPeople" unique_id=67158229]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 92)
+layout_mode = 0
+offset_left = 982.0
+offset_top = 120.0
+offset_right = 1046.0
+offset_bottom = 212.0
+rotation = -0.12740904
+pivot_offset = Vector2(32, 32)
+texture = ExtResource("25_gglip")
+stretch_mode = 4
+
+[node name="LogOn2" type="TextureRect" parent="SillyPeople" unique_id=440827058]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 907.0
+offset_top = 105.0
+offset_right = 971.0
+offset_bottom = 169.0
+rotation = 0.2565634
+pivot_offset = Vector2(32, 32)
+texture = ExtResource("26_0tsab")
 stretch_mode = 4

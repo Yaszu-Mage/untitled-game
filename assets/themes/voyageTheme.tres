@@ -3,6 +3,19 @@
 [ext_resource type="FontFile" uid="uid://cv7jf53x3u83l" path="res://assets/stolenAssets/balsamiq-sans-bold-latin-58155ccf.woff2" id="1_1da0i"]
 [ext_resource type="AudioStream" uid="uid://btphoifwmvh83" path="res://assets/SwordSwing1.wav" id="2_qxdm7"]
 [ext_resource type="AudioStream" uid="uid://bp3iwi2onlcfe" path="res://assets/Blip7.wav" id="3_2k7f7"]
+[ext_resource type="Texture2D" uid="uid://ed15e0fhn4vh" path="res://assets/stolenAssets/default.png" id="4_2k7f7"]
+[ext_resource type="Texture2D" uid="uid://cdwndeasdhboh" path="res://assets/stolenAssets/pointer.png" id="5_qyqvl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxdm7"]
+bg_color = Color(0.18039216, 0.14901961, 0.23921569, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7wge"]
 bg_color = Color(0.18039216, 0.14901961, 0.23921569, 1)
@@ -26,6 +39,19 @@ expand_margin_top = 4.0
 expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gglip"]
+texture = ExtResource("4_2k7f7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0tsab"]
+texture = ExtResource("5_qyqvl")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gglip"]
+bg_color = Color(0.48278505, 0.3696109, 0.6690613, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1da0i"]
 bg_color = Color(0.05882353, 0.03137255, 0.101960786, 1)
 corner_radius_top_left = 8
@@ -44,10 +70,13 @@ content_margin_bottom = 10.0
 Button/fonts/font = ExtResource("1_1da0i")
 Button/sounds/hover_sound = ExtResource("2_qxdm7")
 Button/sounds/pressed_sound = ExtResource("3_2k7f7")
-Button/styles/hover = SubResource("StyleBoxFlat_l7wge")
+Button/styles/hover = SubResource("StyleBoxFlat_qxdm7")
 Button/styles/normal = SubResource("StyleBoxFlat_l7wge")
 Button/styles/pressed = SubResource("StyleBoxFlat_7nrmo")
 HBoxContainer/constants/separation = 97
+ItemList/styles/cursor = SubResource("StyleBoxTexture_gglip")
+ItemList/styles/hovered = SubResource("StyleBoxTexture_0tsab")
+ItemList/styles/panel = SubResource("StyleBoxFlat_gglip")
 Panel/styles/panel = SubResource("StyleBoxFlat_1da0i")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_1da0i")
 RichTextLabel/font_sizes/normal_font_size = 24
