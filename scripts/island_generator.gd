@@ -102,7 +102,8 @@ func gen():
 	st.generate_normals()
 	mesh = st.commit()
 	#collision.shape = mesh.create_trimesh_shape()
-	global_position = Vector3(0, -5, 0)
+	if is_inside_tree():
+		global_position = Vector3(0, -5, 0)
 
 func sample(img: Image, u: float, v: float) -> float:
 	var w := img.get_width()

@@ -173,6 +173,5 @@ func _process(delta: float) -> void:
 func popUpWindow(node : Control):
 	node.visible = true
 	node.scale = Vector2.ZERO
-	while node.scale.x != 1:
-		node.scale = Vector2(lerpf(node.scale.x,1.0,0.2),lerpf(node.scale.y,1.0,0.2))
-		await get_tree().create_timer(1.0)
+	var tween := create_tween()
+	tween.tween_property(node, "scale", Vector2.ONE, 0.4)
