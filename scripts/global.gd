@@ -38,7 +38,7 @@ func checkDeath(health):
 		await get_tree().create_timer(0.3).timeout
 		death.emit()
 		isDead = true
-
+signal openMenu
 func queueWords(words : String, title : String, font : validChatTypes, sound : AudioStream,profile : Texture):
 	names.append(title)
 	conversation.append(words)

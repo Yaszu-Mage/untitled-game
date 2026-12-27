@@ -173,5 +173,61 @@ func _process(delta: float) -> void:
 func popUpWindow(node : Control):
 	node.visible = true
 	node.scale = Vector2.ZERO
+	node.modulate = Color(1,1,1,0)
 	var tween := create_tween()
+	var doubleTween := create_tween()
 	tween.tween_property(node, "scale", Vector2.ONE, 0.4)
+	doubleTween.tween_property(node,"modulate",Color(1,1,1,1),0.4)
+	await doubleTween.finished
+	finishedPopping.emit(node)
+
+func closeWindow(node : Control):
+	node.scale = Vector2.ONE
+	node.modulate = Color(1,1,1,1)
+	var tween := create_tween()
+	var doubleTween := create_tween()
+	tween.tween_property(node, "scale", Vector2.ZERO, 0.4)
+	doubleTween.tween_property(node,"modulate",Color(1,1,1,0),0.4)
+	await doubleTween.finished
+	node.visible = false
+	finishedPopping.emit(node)
+
+@onready var mainBox: MarginContainer = $fullBox/MarginContainer
+@onready var inventory: VBoxContainer = $fullBox/MarginContainer/Panel/Inventory
+@onready var options: Panel = $fullBox/MarginContainer/Panel/Options
+signal finishedPopping 
+func _on_inventory_pressed() -> void:
+	if (isHidden(mainBox) || isHidden(inventory)):
+		popUpWindow(mainBox)
+		var code = randi()
+		for x in 20:
+			var value = await waitForNode(inventory,code)
+			if value == code:
+				break
+			await get_tree().create_timer(1.0).timeout
+		popUpWindow(inventory)
+
+@export var newNodeTimeout = 4
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("esc"):
+		print (isHidden(full_box))
+		if isHidden(full_box):
+			popUpWindow(full_box)
+		else:
+			closeWindow(full_box)
+			
+
+func waitForNode(node,code):
+	var newNode = await finishedPopping or get_tree().create_timer(newNodeTimeout).timeout
+	if newNode == node:
+		return code
+	else:
+		return -1
+		
+
+func isHidden(node : Control) -> bool:
+	
+	if node.scale != Vector2.ONE and node.visible == true:
+		return false
+	return true

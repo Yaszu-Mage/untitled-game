@@ -307,7 +307,6 @@ expand_mode = 2
 stretch_mode = 4
 
 [node name="fullBox" type="MarginContainer" parent="." unique_id=1961001965]
-visible = false
 custom_minimum_size = Vector2(1152, 648)
 custom_maximum_size = Vector2(1152, 648)
 layout_mode = 1
@@ -316,6 +315,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(576, 324)
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
@@ -397,6 +397,7 @@ stretch_mode = 4
 flip_h = true
 
 [node name="MarginContainer" type="MarginContainer" parent="fullBox" unique_id=1772765541]
+visible = false
 custom_minimum_size = Vector2(740, 450)
 custom_maximum_size = Vector2(740, 450)
 layout_mode = 2
@@ -1624,6 +1625,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Options" type="Panel" parent="fullBox/MarginContainer/Panel" unique_id=370790338]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wquew")
 
@@ -1757,3 +1759,5 @@ rotation = 0.2565634
 pivot_offset = Vector2(32, 32)
 texture = ExtResource("26_0tsab")
 stretch_mode = 4
+
+[connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Inventory" to="." method="_on_inventory_pressed"]

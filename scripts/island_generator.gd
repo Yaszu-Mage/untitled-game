@@ -47,7 +47,7 @@ extends MeshInstance3D
 		seed = value
 		gen()
 
-@onready var collision = $"../CollisionShape3D"
+@onready var collision = $"../CollisionShape3D2"
 
 func _ready() -> void:
 	gen()
