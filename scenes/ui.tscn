@@ -22,10 +22,15 @@
 [ext_resource type="Script" uid="uid://c6yxtxtdfbcfu" path="res://scripts/hahafunnycoolbackground.gd" id="20_catpy"]
 [ext_resource type="Texture2D" uid="uid://c7hgeinfx6b7y" path="res://assets/stolenAssets/10-30-2026-1132-0008.png" id="21_gglip"]
 [ext_resource type="Texture2D" uid="uid://d1tndokiv04yc" path="res://assets/stolenAssets/10-23-2026-1503.png" id="22_kupmu"]
+[ext_resource type="Texture2D" uid="uid://dy4tc6vbfnpmq" path="res://assets/inventorySlot.png" id="22_rleeb"]
+[ext_resource type="Script" uid="uid://dxrsmbd5wa4xe" path="res://scripts/inventory.gd" id="22_wu1et"]
 [ext_resource type="Texture2D" uid="uid://b0y3s8raxihur" path="res://assets/stolenAssets/10-22-2026-1232.png" id="23_41akx"]
+[ext_resource type="Texture2D" uid="uid://urnqbuulnbqv" path="res://assets/stolenAssets/icon.png" id="23_wu1et"]
 [ext_resource type="Texture2D" uid="uid://ronv7noyvbme" path="res://assets/stolenAssets/10-23-2026-1503-1.png" id="24_sesyt"]
+[ext_resource type="Texture2D" uid="uid://de04maucw3ji5" path="res://assets/inventorySlotOver.png" id="24_wquew"]
 [ext_resource type="Texture2D" uid="uid://bgfd22tj2hcds" path="res://assets/stolenAssets/log-on-a1c156bc.webp" id="25_gglip"]
 [ext_resource type="Texture2D" uid="uid://bgqhx62tb7kex" path="res://assets/stolenAssets/casette.webp" id="26_0tsab"]
+[ext_resource type="Texture2D" uid="uid://dawidbvcg12h" path="res://assets/stolenAssets/10-30-2026-1135-0001.png" id="26_wquew"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
 bg_color = Color(0, 0, 0, 1)
@@ -122,6 +127,49 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gglip"]
+bg_color = Color(0.58380276, 0.47549766, 0.7729715, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5tog"]
+bg_color = Color(0.25490198, 0.18039216, 0.37254903, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gglip"]
+texture = ExtResource("22_rleeb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0tsab"]
+texture = ExtResource("24_wquew")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wquew"]
+bg_color = Color(0.05882353, 0.03137255, 0.101960786, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2k7f7"]
+bg_color = Color(0.05882353, 0.03137255, 0.101960786, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="UI" type="Control" unique_id=102047385]
 layout_mode = 3
@@ -259,6 +307,9 @@ expand_mode = 2
 stretch_mode = 4
 
 [node name="fullBox" type="MarginContainer" parent="." unique_id=1961001965]
+visible = false
+custom_minimum_size = Vector2(1152, 648)
+custom_maximum_size = Vector2(1152, 648)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -346,7 +397,8 @@ stretch_mode = 4
 flip_h = true
 
 [node name="MarginContainer" type="MarginContainer" parent="fullBox" unique_id=1772765541]
-custom_minimum_size = Vector2(740, 420)
+custom_minimum_size = Vector2(740, 450)
+custom_maximum_size = Vector2(740, 450)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -358,22 +410,30 @@ theme_override_constants/margin_bottom = 40
 [node name="Panel" type="PanelContainer" parent="fullBox/MarginContainer" unique_id=1090334307]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
 theme = ExtResource("17_rlppe")
 theme_override_styles/panel = SubResource("StyleBoxFlat_1iqi6")
 
-[node name="HBoxContainer" type="VBoxContainer" parent="fullBox/MarginContainer/Panel" unique_id=470809848]
+[node name="Inventory" type="VBoxContainer" parent="fullBox/MarginContainer/Panel" unique_id=470809848]
+visible = false
 layout_mode = 2
+script = ExtResource("22_wu1et")
 
-[node name="TopBar" type="MarginContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer" unique_id=1589507846]
-custom_minimum_size = Vector2(32, 48.79)
+[node name="TopBar" type="MarginContainer" parent="fullBox/MarginContainer/Panel/Inventory" unique_id=1589507846]
+custom_minimum_size = Vector2(39.59, 54.02)
 layout_mode = 2
+theme_override_constants/margin_bottom = -20
 
-[node name="RichTextLabel" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/HBoxContainer/TopBar" unique_id=1996491067]
+[node name="RichTextLabel" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/TopBar" unique_id=1996491067]
 layout_mode = 2
 theme = ExtResource("17_rlppe")
 text = "Inventory"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer" unique_id=601058857]
+[node name="MarginContainer" type="MarginContainer" parent="fullBox/MarginContainer/Panel/Inventory" unique_id=601058857]
 layout_mode = 2
 size_flags_horizontal = 17
 size_flags_vertical = 19
@@ -381,18 +441,19 @@ theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer" unique_id=1378103242]
+[node name="HBoxContainer" type="HBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer" unique_id=1378103242]
+propagate_maximum_size = false
 layout_mode = 2
 theme = ExtResource("17_rlppe")
 theme_override_constants/separation = 10
 
-[node name="ItemName" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer" unique_id=347074603]
+[node name="ItemName" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer" unique_id=347074603]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 theme = ExtResource("17_rlppe")
 theme_override_constants/separation = 10
 
-[node name="Title" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer/ItemName" unique_id=2082676513]
+[node name="Title" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/ItemName" unique_id=2082676513]
 layout_mode = 2
 size_flags_horizontal = 17
 size_flags_vertical = 3
@@ -402,15 +463,17 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer/ItemName" unique_id=563686626]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/ItemName" unique_id=563686626]
 layout_mode = 2
 size_flags_horizontal = 20
 size_flags_vertical = 18
 
-[node name="SubViewport" type="SubViewport" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer/ItemName/SubViewportContainer" unique_id=921751088]
+[node name="SubViewport" type="SubViewport" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/ItemName/SubViewportContainer" unique_id=921751088]
+handle_input_locally = false
 size = Vector2i(128, 128)
+render_target_update_mode = 0
 
-[node name="Description" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer/ItemName" unique_id=2038468428]
+[node name="Description" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/ItemName" unique_id=2038468428]
 layout_mode = 2
 size_flags_horizontal = 17
 size_flags_vertical = 3
@@ -421,11 +484,1212 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ItemList" type="GridContainer" parent="fullBox/MarginContainer/Panel/HBoxContainer/MarginContainer/HBoxContainer" unique_id=426608401]
+[node name="PanelContainer" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer" unique_id=186896229]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_gglip")
+
+[node name="MarginContainer" type="MarginContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer" unique_id=2098347654]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="CenterContainer" type="CenterContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=810899818]
+layout_mode = 2
+
+[node name="ItemList" type="GridContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer" unique_id=426608401]
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 3
 theme = ExtResource("17_rlppe")
+theme_override_constants/h_separation = 28
+theme_override_constants/v_separation = 18
+columns = 7
+
+[node name="0" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1992617642]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/0" unique_id=1141845446]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/0/backdrop" unique_id=480723190]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/0/backdrop/Container" unique_id=1660941542]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/0/backdrop/Container" unique_id=1620181226]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/0" unique_id=233585739]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="1" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1007151950]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/1" unique_id=1614918451]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/1/backdrop" unique_id=1448504591]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/1/backdrop/Container" unique_id=542815005]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/1/backdrop/Container" unique_id=1235240771]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/1" unique_id=815579138]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=75030114]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/2" unique_id=1770160734]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/2/backdrop" unique_id=1275615157]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/2/backdrop/Container" unique_id=1194059306]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/2/backdrop/Container" unique_id=223668058]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/2" unique_id=1071167016]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="3" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=152978536]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/3" unique_id=708594881]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/3/backdrop" unique_id=409121034]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/3/backdrop/Container" unique_id=1945802085]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/3/backdrop/Container" unique_id=815733711]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/3" unique_id=674294803]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="4" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=158570432]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/4" unique_id=1530565796]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/4/backdrop" unique_id=2012548910]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/4/backdrop/Container" unique_id=1285256777]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/4/backdrop/Container" unique_id=54367668]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/4" unique_id=605894232]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="5" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1186915969]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/5" unique_id=485110150]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/5/backdrop" unique_id=1779707184]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/5/backdrop/Container" unique_id=2112853839]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/5/backdrop/Container" unique_id=442799920]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/5" unique_id=1805792251]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="6" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=720273383]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/6" unique_id=2059118061]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/6/backdrop" unique_id=327007616]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/6/backdrop/Container" unique_id=208475999]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/6/backdrop/Container" unique_id=1612169451]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/6" unique_id=1909241252]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="7" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1818711302]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/7" unique_id=2146097949]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/7/backdrop" unique_id=1514123572]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/7/backdrop/Container" unique_id=1797744218]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/7/backdrop/Container" unique_id=2030996699]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/7" unique_id=1523433888]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="8" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1324104389]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/8" unique_id=156511249]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/8/backdrop" unique_id=669039776]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/8/backdrop/Container" unique_id=2069309569]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/8/backdrop/Container" unique_id=982897834]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/8" unique_id=548983894]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="9" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=606309534]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/9" unique_id=1245610359]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/9/backdrop" unique_id=911995094]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/9/backdrop/Container" unique_id=723005737]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/9/backdrop/Container" unique_id=165644798]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/9" unique_id=858609108]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="10" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=459076553]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/10" unique_id=334699934]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/10/backdrop" unique_id=1809957551]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/10/backdrop/Container" unique_id=1073388953]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/10/backdrop/Container" unique_id=1239559347]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/10" unique_id=1281218653]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="11" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=343795241]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/11" unique_id=17129681]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/11/backdrop" unique_id=1535621149]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/11/backdrop/Container" unique_id=1740258433]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/11/backdrop/Container" unique_id=1801305030]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/11" unique_id=1505208928]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="12" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1427941032]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/12" unique_id=357446269]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/12/backdrop" unique_id=635153181]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/12/backdrop/Container" unique_id=893915103]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/12/backdrop/Container" unique_id=107093509]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/12" unique_id=1578960530]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="13" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=834421628]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/13" unique_id=1786282773]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/13/backdrop" unique_id=1435718200]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/13/backdrop/Container" unique_id=400338771]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/13/backdrop/Container" unique_id=1967520726]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/13" unique_id=3558984]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="14" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=159273273]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/14" unique_id=2117801630]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/14/backdrop" unique_id=80574332]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/14/backdrop/Container" unique_id=1070865036]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/14/backdrop/Container" unique_id=2004115948]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/14" unique_id=276891868]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="15" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1954492678]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/15" unique_id=585328577]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/15/backdrop" unique_id=306747738]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/15/backdrop/Container" unique_id=2033044785]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/15/backdrop/Container" unique_id=121524810]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/15" unique_id=1331901321]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="16" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1419358585]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/16" unique_id=352203233]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/16/backdrop" unique_id=422232417]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/16/backdrop/Container" unique_id=21036316]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/16/backdrop/Container" unique_id=1942094335]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/16" unique_id=181492202]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="17" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1910030217]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/17" unique_id=262942518]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/17/backdrop" unique_id=418677283]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/17/backdrop/Container" unique_id=839170206]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/17/backdrop/Container" unique_id=403744341]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/17" unique_id=370162445]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="18" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1388204673]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/18" unique_id=1322184174]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/18/backdrop" unique_id=1826192308]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/18/backdrop/Container" unique_id=2032023453]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/18/backdrop/Container" unique_id=1347461570]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/18" unique_id=496584714]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="19" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=1397182469]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/19" unique_id=253323691]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/19/backdrop" unique_id=1384437633]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/19/backdrop/Container" unique_id=258496736]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/19/backdrop/Container" unique_id=208443810]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/19" unique_id=10375100]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="20" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList" unique_id=38795048]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(40, 59.97)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = -11
+
+[node name="backdrop" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/20" unique_id=815778770]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5tog")
+
+[node name="Container" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/20/backdrop" unique_id=238367969]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gglip")
+
+[node name="Item" type="TextureRect" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/20/backdrop/Container" unique_id=338689914]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("23_wu1et")
+stretch_mode = 4
+
+[node name="backdrop" type="Panel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/20/backdrop/Container" unique_id=138005982]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxTexture_0tsab")
+
+[node name="Name" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList/20" unique_id=1704462227]
+custom_minimum_size = Vector2(148.415, 16)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+offset_transform_enabled = true
+theme_override_font_sizes/normal_font_size = 8
+text = "Voyage Logo"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Options" type="Panel" parent="fullBox/MarginContainer/Panel" unique_id=370790338]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wquew")
+
+[node name="Options" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Options" unique_id=91226606]
+layout_mode = 0
+offset_right = 660.0
+offset_bottom = 340.0
+
+[node name="MarginContainer" type="MarginContainer" parent="fullBox/MarginContainer/Panel/Options/Options" unique_id=1141341167]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+theme = ExtResource("17_rlppe")
+theme_override_constants/margin_bottom = -13
+
+[node name="HBoxContainer" type="HBoxContainer" parent="fullBox/MarginContainer/Panel/Options/Options/MarginContainer" unique_id=1800565755]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="fullBox/MarginContainer/Panel/Options/Options/MarginContainer/HBoxContainer" unique_id=434773394]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 17
+alignment = 1
+
+[node name="Panel" type="PanelContainer" parent="fullBox/MarginContainer/Panel/Options/Options/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1955475145]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2k7f7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="fullBox/MarginContainer/Panel/Options/Options/MarginContainer/HBoxContainer/VBoxContainer/Panel" unique_id=1738504907]
+custom_minimum_size = Vector2(51.795, 47.27)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("17_rlppe")
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Audio" type="Button" parent="fullBox/MarginContainer/Panel/Options/Options/MarginContainer/HBoxContainer/VBoxContainer" unique_id=704710658]
+layout_mode = 2
+text = "Audio"
+
+[node name="Video Options" type="Button" parent="fullBox/MarginContainer/Panel/Options/Options/MarginContainer/HBoxContainer/VBoxContainer" unique_id=793619231]
+layout_mode = 2
+text = "Video"
+
+[node name="EOA" type="Button" parent="fullBox/MarginContainer/Panel/Options/Options/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1795249344]
+layout_mode = 2
+text = "Ease of Access"
+
+[node name="Keybinds" type="Button" parent="fullBox/MarginContainer/Panel/Options/Options/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1624269146]
+layout_mode = 2
+text = "Keybinds"
+
+[node name="TextureRect" type="TextureRect" parent="fullBox/MarginContainer/Panel/Options/Options/MarginContainer/HBoxContainer" unique_id=143447101]
+custom_minimum_size = Vector2(0, 209.945)
+custom_maximum_size = Vector2(128.965, 274.125)
+layout_mode = 2
+size_flags_horizontal = 22
+size_flags_vertical = 20
+texture = ExtResource("26_wquew")
+expand_mode = 2
+stretch_mode = 5
 
 [node name="SillyPeople" type="Control" parent="." unique_id=1223258462]
 anchors_preset = 0

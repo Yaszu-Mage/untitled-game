@@ -3,9 +3,11 @@ extends Control
 @onready var healthBar: TextureProgressBar = $topRight/TextureProgressBar
 @onready var player: AudioStreamPlayer = $player
 @onready var death_panel: PanelContainer = $deathPanel
+@onready var full_box: MarginContainer = $fullBox
 
 var speaker := AudioStreamPlayer.new()
 func _ready() -> void:
+	popUpWindow(full_box)
 	speaker.volume_db = -5
 	add_child(speaker)
 	Global.staminaChanged.connect(updateBar)
@@ -13,7 +15,11 @@ func _ready() -> void:
 	Global.hideDialog.connect(hideDialog)
 	Global.healthChanged.connect(updateHealth)
 	Global.death.connect(death)
+	Global.openMenu.connect(openMenu)
 @onready var chat_interaction: Node3D = $ChatInteraction
+
+func openMenu():
+	pass
 
 func death():
 	death_panel.visible = true
@@ -158,6 +164,15 @@ func hideDialog():
 		hasDialogFinished += 1
 @onready var dead_nova: TextureRect = $deadNova
 
+
 func _process(delta: float) -> void:
 	if hasDialogFinished == 2 and dead_nova.modulate != Color(1,1,1,1):
 		dead_nova.modulate = Color(1,1,1,lerp(dead_nova.modulate.a,1.0,0.2))
+
+
+func popUpWindow(node : Control):
+	node.visible = true
+	node.scale = Vector2.ZERO
+	while node.scale.x != 1:
+		node.scale = Vector2(lerpf(node.scale.x,1.0,0.2),lerpf(node.scale.y,1.0,0.2))
+		await get_tree().create_timer(1.0)
