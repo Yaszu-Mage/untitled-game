@@ -1697,6 +1697,7 @@ stretch_mode = 5
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+pivot_offset = Vector2(588, 335)
 
 [node name="AnnieSticker" type="TextureRect" parent="SillyPeople" unique_id=467595245]
 custom_minimum_size = Vector2(64, 64)
@@ -1761,3 +1762,4 @@ texture = ExtResource("26_0tsab")
 stretch_mode = 4
 
 [connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Inventory" to="." method="_on_inventory_pressed"]
+[connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Options" to="." method="_on_options_pressed"]
