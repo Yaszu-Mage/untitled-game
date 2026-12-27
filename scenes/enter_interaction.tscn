@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://3lgdocrjxm4u"]
+
+[ext_resource type="Script" uid="uid://3oaa0ya3wjua" path="res://scripts/enter_interaction.gd" id="1_sxdv2"]
+[ext_resource type="PackedScene" uid="uid://dobe27yq5owdl" path="res://scenes/interaction.tscn" id="2_ihwu1"]
+
+[node name="enterInteraction" type="Node3D" unique_id=1770035757]
+script = ExtResource("1_sxdv2")
+
+[node name="Interaction" parent="." unique_id=780064051 node_paths=PackedStringArray("triggerNode") instance=ExtResource("2_ihwu1")]
+triggerNode = NodePath("..")

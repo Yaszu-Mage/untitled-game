@@ -307,6 +307,7 @@ expand_mode = 2
 stretch_mode = 4
 
 [node name="fullBox" type="MarginContainer" parent="." unique_id=1961001965]
+visible = false
 custom_minimum_size = Vector2(1152, 648)
 custom_maximum_size = Vector2(1152, 648)
 layout_mode = 1
@@ -397,7 +398,6 @@ stretch_mode = 4
 flip_h = true
 
 [node name="MarginContainer" type="MarginContainer" parent="fullBox" unique_id=1772765541]
-visible = false
 custom_minimum_size = Vector2(740, 450)
 custom_maximum_size = Vector2(740, 450)
 layout_mode = 2
@@ -1625,7 +1625,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Options" type="Panel" parent="fullBox/MarginContainer/Panel" unique_id=370790338]
-visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wquew")
 

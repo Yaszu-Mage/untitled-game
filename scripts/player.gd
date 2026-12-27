@@ -80,9 +80,17 @@ func death():
 	audioPlayer.stop()
 @export var grid_step : Vector2
 @export var cameraBoatDistance = 10.0
+@export var push_force: float = 5.0
 @export var cameraNormalDistance = 3.0
 func _physics_process(delta: float) -> void:
 	
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+		if collider is RigidBody3D:
+			var push_direction = -collision.get_normal()
+			push_direction.y = 0
+			collider.apply_central_impulse(push_direction.normalized() * push_force)
 	if Global.playerIsinBoat and camDist.spring_length != cameraBoatDistance:
 		camDist.spring_length = lerpf(camDist.spring_length,cameraBoatDistance,0.5)
 	elif Global.playerIsinBoat == false and camDist.spring_length != cameraNormalDistance:

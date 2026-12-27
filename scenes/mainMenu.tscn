@@ -668,11 +668,7 @@ text = "The Real Game
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MarginContainer3" type="MarginContainer" parent="Logo/VBoxContainer" unique_id=2063733314]
-layout_mode = 2
-theme_override_constants/margin_top = 20
-
-[node name="Sail" type="Button" parent="Logo/VBoxContainer/MarginContainer3" unique_id=2109167404]
+[node name="Sail" type="Button" parent="Logo/VBoxContainer" unique_id=2109167404]
 custom_minimum_size = Vector2(256, 32)
 layout_mode = 2
 theme = ExtResource("5_7nrmo")

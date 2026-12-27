@@ -47,15 +47,51 @@ extends MeshInstance3D
 		seed = value
 		gen()
 
+@export_group("Flatten Under Meshes")
+@export var flatten_meshes := true:
+	set(value):
+		flatten_meshes = value
+		gen()
+@export var flat_margin := 0.5:
+	set(value):
+		flat_margin = maxf(value, 0.0)
+		gen()
+@export var blend_distance := 6.0:
+	set(value):
+		blend_distance = maxf(value, 0.01)
+		gen()
+@export var embed := 0.05:
+	set(value):
+		embed = value
+		gen()
+
 @onready var collision = $"../CollisionShape3D2"
+
+var _last_hash := 0
+var _timer := 0.0
 
 func _ready() -> void:
 	gen()
+	await get_tree().process_frame
+	gen()
+
+func _process(delta: float) -> void:
+	if not Engine.is_editor_hint():
+		return
+	_timer += delta
+	if _timer < 0.25:
+		return
+	_timer = 0.0
+	if find_pads().hash() != _last_hash:
+		gen()
 
 func gen():
-	if Engine.is_editor_hint():
-		if not is_node_ready():
-			return
+	if not Engine.is_editor_hint() and mesh:
+		return
+	if not is_node_ready() or not is_inside_tree():
+		return
+
+	global_position = Vector3(0, -5, 0)
 
 	var img: Image = null
 	if heightmap:
@@ -70,6 +106,10 @@ func gen():
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	noise.frequency = 0.012
 	noise.fractal_octaves = 4
+
+	var pads := find_pads()
+	_last_hash = pads.hash()
+	print("Terrain: flattening under %d objects" % pads.size())
 
 	var n := size + 1
 	var half := size / 2.0
@@ -87,7 +127,8 @@ func gen():
 				v *= clampf(1.0 - pow(d, falloff), 0.0, 1.0)
 			if v > mountain_start:
 				v = mountain_start + (v - mountain_start) * mountain_scale
-			h[z * n + x] = maxf(v - sea_level, 0.0) * height
+			var y := maxf(v - sea_level, 0.0) * height
+			h[z * n + x] = flatten(Vector2(x - half, z - half) * cell, y, pads)
 
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -101,9 +142,75 @@ func gen():
 			vtx.call(x + 1, z); vtx.call(x + 1, z + 1); vtx.call(x, z + 1)
 	st.generate_normals()
 	mesh = st.commit()
-	#collision.shape = mesh.create_trimesh_shape()
-	if is_inside_tree():
-		global_position = Vector3(0, -5, 0)
+	if collision:
+		collision.global_transform = global_transform
+		collision.shape = mesh.create_trimesh_shape()
+
+func find_pads() -> Array:
+	var found := []
+	if flatten_meshes and is_inside_tree():
+		var root: Node = get_tree().edited_scene_root if Engine.is_editor_hint() else get_tree().current_scene
+		if root == null:
+			root = owner if owner else self
+		_collect_pads(root, global_transform.affine_inverse(), found)
+	var pads := []
+	for pad in found:
+		if not _is_stacked(pad, found):
+			pads.append(pad)
+	return pads
+
+func _collect_pads(node: Node, to_terrain: Transform3D, pads: Array) -> void:
+	if node == self or node.is_in_group("no_flatten"):
+		return
+	if node is Node3D and not node.visible:
+		return
+	if (node is MeshInstance3D and node.mesh) or (node is CSGShape3D and node.is_root_shape()):
+		var box: AABB = to_terrain * node.global_transform * node.get_aabb()
+		pads.append({
+			"rect": Rect2(box.position.x, box.position.z, box.size.x, box.size.z),
+			"y": box.position.y + embed,
+		})
+	for child in node.get_children():
+		_collect_pads(child, to_terrain, pads)
+
+func _is_stacked(pad: Dictionary, others: Array) -> bool:
+	var rect: Rect2 = pad.rect
+	for other in others:
+		if pad.y - other.y <= 0.1:
+			continue
+		var base: Rect2 = other.rect
+		var smaller := minf(rect.get_area(), base.get_area())
+		if rect.intersection(base).get_area() > smaller * 0.5:
+			return true
+	return false
+
+func flatten(point: Vector2, y: float, pads: Array) -> float:
+	var reach := flat_margin + absf(cell) * 1.5
+	var core := -INF
+	var total := 0.0
+	var weighted := 0.0
+	var strongest := 0.0
+	for pad in pads:
+		var rect: Rect2 = pad.rect
+		var target: float = pad.y
+		var dx := maxf(maxf(rect.position.x - point.x, point.x - rect.end.x), 0.0)
+		var dz := maxf(maxf(rect.position.y - point.y, point.y - rect.end.y), 0.0)
+		var dist := Vector2(dx, dz).length() - reach
+		if dist <= 0.0:
+			core = maxf(core, target)
+			continue
+		var w := 1.0 - smoothstep(0.0, blend_distance, dist)
+		if w <= 0.0:
+			continue
+		var influence := w / (1.001 - w)
+		total += influence
+		weighted += target * influence
+		strongest = maxf(strongest, w)
+	if core > -INF:
+		return core
+	if total > 0.0:
+		return lerpf(y, weighted / total, strongest)
+	return y
 
 func sample(img: Image, u: float, v: float) -> float:
 	var w := img.get_width()
