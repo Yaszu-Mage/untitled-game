@@ -509,7 +509,7 @@ as_normal_map = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oprun"]
 render_priority = 0
 shader = ExtResource("13_f1ej7")
-shader_parameter/horizonColor = Color(0.5568628, 0.039215688, 1, 1)
+shader_parameter/horizonColor = Color(1, 0.6784314, 0.8235294, 1)
 shader_parameter/shallowColor = Color(0.25, 0.75, 0.8, 0.7)
 shader_parameter/deepColor = Color(0.05, 0.2, 0.4, 0.95)
 shader_parameter/depth_distance = 3.0

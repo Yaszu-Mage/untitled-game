@@ -5,6 +5,7 @@ sky_top_color = Color(0.42801246, 0.8567668, 0.9999998, 1)
 sky_horizon_color = Color(0.3364243, 0.6974707, 1, 1)
 ground_bottom_color = Color(0, 0.7347038, 0.8356152, 1)
 ground_horizon_color = Color(0.3372549, 0.69803923, 1, 1)
+sun_angle_max = 0.0
 
 [sub_resource type="Sky" id="Sky_q8s1k"]
 sky_material = SubResource("ProceduralSkyMaterial_qybh4")
