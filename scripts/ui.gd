@@ -217,7 +217,7 @@ func _on_inventory_pressed() -> void:
 		popUpWindow(inventory)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("esc"):
+	if event.is_action_pressed("exitMenu"):
 		if isHidden(full_box):
 			popUpWindow(silly_people)
 			popUpWindow(full_box)

@@ -9,4 +9,4 @@ extends Node3D
 
 func _process(delta: float) -> void:
 	var processedTime = 0
-	print(delta)
+	
