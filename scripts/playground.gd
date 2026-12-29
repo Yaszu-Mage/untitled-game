@@ -1,9 +1,12 @@
 extends Node3D
 
+@export var nightEnvironment : Environment
+@export var dayEnvironment : Environment
+@export var daylightEnergy = 1
+@export var nightlightEnergy = 0.1
 
-func _on_water_body_entered(body: Node3D) -> void:
-	if body.is_in_group("player"):
-		Global.hasInteractedInWater = true
 
-func _ready() -> void:
-	$water2.free()
+
+func _process(delta: float) -> void:
+	var processedTime = 0
+	print(delta)

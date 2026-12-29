@@ -499,17 +499,17 @@ gravity = Vector3(0, 1.755, 0)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_a8ls1"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_qfm1y"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_f1ej7"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fulsm"]
-noise = SubResource("FastNoiseLite_qfm1y")
+noise = SubResource("FastNoiseLite_f1ej7")
 seamless = true
 as_normal_map = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4r5pv"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oprun"]
 render_priority = 0
 shader = ExtResource("13_f1ej7")
-shader_parameter/horizonColor = Color(0, 0.73333335, 0.8352941, 1)
+shader_parameter/horizonColor = Color(0.5568628, 0.039215688, 1, 1)
 shader_parameter/shallowColor = Color(0.25, 0.75, 0.8, 0.7)
 shader_parameter/deepColor = Color(0.05, 0.2, 0.4, 0.95)
 shader_parameter/depth_distance = 3.0
@@ -530,7 +530,7 @@ shader_parameter/refractionStrength = 0.03
 shader_parameter/wave_time = 0.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_60mlk"]
-material = SubResource("ShaderMaterial_4r5pv")
+material = SubResource("ShaderMaterial_oprun")
 size = Vector2(300, 300)
 subdivide_width = 20
 subdivide_depth = 20
@@ -563,6 +563,7 @@ draw_pass_1 = SubResource("PlaneMesh_mwhv0")
 [node name="sprite" type="AnimatedSprite3D" parent="." unique_id=7287306]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 billboard = 2
+shaded = true
 alpha_cut = 2
 sprite_frames = SubResource("SpriteFrames_qhqgy")
 animation = &"idle_awayRight"

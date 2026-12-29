@@ -1,0 +1,17 @@
+[gd_resource type="Environment" format=3 uid="uid://sgskgae3dyws"]
+
+[sub_resource type="Sky" id="Sky_djx2u"]
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_djx2u")
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.5568628, 0.039215688, 1, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_begin = 40.0
+fog_depth_end = 90.0
+volumetric_fog_density = 0.0
+volumetric_fog_length = 791.03
