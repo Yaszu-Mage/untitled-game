@@ -37,6 +37,9 @@
 [ext_resource type="Script" uid="uid://cweedx31jfgdv" path="res://scripts/fishingWater.gd" id="35_5ls34"]
 [ext_resource type="Texture2D" uid="uid://c4j4amselmtde" path="res://assets/stolenAssets/tbh.webp" id="36_fsl8s"]
 [ext_resource type="Script" uid="uid://dgtch6oglfy8o" path="res://scripts/moveWithMouse.gd" id="37_x4rqp"]
+[ext_resource type="Script" uid="uid://b6wtml0fbnhjg" path="res://scripts/fishing_system.gd" id="38_6bb67"]
+[ext_resource type="Script" uid="uid://caltm87vvbjkj" path="res://scripts/fish.gd" id="39_mgb8n"]
+[ext_resource type="Texture2D" uid="uid://j4pdtkns4pc7" path="res://assets/stupidFish.png" id="40_y6fpy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
 bg_color = Color(0, 0, 0, 1)
@@ -176,6 +179,12 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+
+[sub_resource type="Resource" id="Resource_mgb8n"]
+script = ExtResource("39_mgb8n")
+texture = ExtResource("40_y6fpy")
+weight = 30.0
+metadata/_custom_type_script = "uid://caltm87vvbjkj"
 
 [node name="UI" type="Control" unique_id=102047385]
 layout_mode = 3
@@ -1804,6 +1813,10 @@ fill = 0.25
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("36_fsl8s")
 script = ExtResource("37_x4rqp")
+
+[node name="FishingSystem" type="Node" parent="SideBars/Fishing" unique_id=290538248]
+script = ExtResource("38_6bb67")
+activeFish = Array[ExtResource("39_mgb8n")]([SubResource("Resource_mgb8n")])
 
 [connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Inventory" to="." method="_on_inventory_pressed"]
 [connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Options" to="." method="_on_options_pressed"]
