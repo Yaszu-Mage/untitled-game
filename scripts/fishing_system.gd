@@ -53,7 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not (event is InputEventMouseButton and event.pressed) or Global.fishing_line == null:
 		return
-	if event.button_index == MOUSE_BUTTON_WHEEL_RIGHT and state != State.IDLE:
+	if event.button_index == MOUSE_BUTTON_RIGHT and state != State.IDLE:
 		_stop("")
 	elif event.button_index == MOUSE_BUTTON_LEFT:
 		match state:
@@ -99,6 +99,7 @@ func cast() -> void:
 	Global.fishing_line.cast()
 	Global.throwHook.emit()
 	_prompt.text = ""
+	_timer = cast_timeout
 	state = State.CASTING
 
 func hook_in_water() -> bool:
@@ -109,7 +110,7 @@ func hook_in_water() -> bool:
 		return false
 	var query := PhysicsRayQueryParameters3D.create(hook + Vector3.UP * 30.0, hook)
 	if Global.player is CollisionObject3D:
-		query.exclude[Global.player.get_rid()]
+		query.exclude = [Global.player.get_rid()]
 	return Global.fishing_line.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 func _wait() -> void:
@@ -132,7 +133,7 @@ func _reel(delta : float, reeling : bool) -> void:
 			bottle.bump(30.0)
 	var pull := tension_pull * difficulty if pulling else 0.0
 	if reeling:
-		tension += (tension_pull * difficulty) * delta
+		tension += (tension_pull + pull) * delta
 		progress += reel_gain * delta
 	else:
 		tension += (pull * 0.4 - tension_relax) * delta
