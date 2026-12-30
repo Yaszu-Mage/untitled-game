@@ -193,6 +193,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_yev5y")
 
 [node name="bottomLeft" type="MarginContainer" parent="." unique_id=1245621673]
@@ -230,7 +231,7 @@ theme_override_constants/margin_bottom = 20
 [node name="TextureProgressBar" type="TextureProgressBar" parent="topRight" unique_id=83842382]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
-value = 43.0
+value = 100.0
 fill_mode = 4
 radial_initial_angle = 263.1
 nine_patch_stretch = true

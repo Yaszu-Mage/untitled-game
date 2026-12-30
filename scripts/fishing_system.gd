@@ -101,6 +101,9 @@ func cast() -> void:
 	_prompt.text = ""
 	_timer = cast_timeout
 	state = State.CASTING
+	_say("Casting...")
+	print("Casting")
+	
 
 func hook_in_water() -> bool:
 	if Global.water == null:

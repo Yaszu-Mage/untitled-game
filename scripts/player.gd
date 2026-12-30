@@ -113,9 +113,10 @@ func _physics_process(delta: float) -> void:
 		pass
 	if !Global.water.isAboveWater(self,Global.defaultDrawDepth):
 		#controlled shock
-		Global.health -= 10;
-		audioPlayer.stream = electricShock
-		audioPlayer.play()
+		Global.health -= 1;
+		if not audioPlayer.playing:
+			audioPlayer.stream = electricShock
+			audioPlayer.play()
 		Global.healthChanged.emit(Global.health)
 		global_position.y = lerp(global_position.y,Global.water.globalWaterY(self,Global.defaultDrawDepth),0.8)
 		move_and_slide()
