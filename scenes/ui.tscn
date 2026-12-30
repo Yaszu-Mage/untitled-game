@@ -1810,13 +1810,16 @@ fish = NodePath("../Fish")
 fill = 0.25
 
 [node name="Fish" type="Sprite2D" parent="SideBars/Fishing" unique_id=1833800449]
+visible = false
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("36_fsl8s")
 script = ExtResource("37_x4rqp")
 
-[node name="FishingSystem" type="Node" parent="SideBars/Fishing" unique_id=290538248]
+[node name="FishingSystem" type="Node" parent="SideBars/Fishing" unique_id=290538248 node_paths=PackedStringArray("meter", "bottle")]
 script = ExtResource("38_6bb67")
 activeFish = Array[ExtResource("39_mgb8n")]([SubResource("Resource_mgb8n")])
+meter = NodePath("../../TextureProgressBar")
+bottle = NodePath("../Bottle")
 
 [connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Inventory" to="." method="_on_inventory_pressed"]
 [connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Options" to="." method="_on_options_pressed"]

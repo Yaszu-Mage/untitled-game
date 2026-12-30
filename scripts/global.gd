@@ -18,6 +18,7 @@ var profiles : Array = []
 var water : MeshInstance3D
 var player : Node3D
 var playerIsinBoat = false
+var fishing_line : MeshInstance3D
 signal throwHook
 enum validChatTypes {
 	Normal,

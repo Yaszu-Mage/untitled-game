@@ -7,6 +7,7 @@ extends Sprite2D
 @export_range(0.0,1.0) var refill_per_second := 0.0
 @export var mouth_y := 19.0
 
+
 @export_group("Feel")
 @export var stiffness := 40.0
 @export var wave_spread := 600.0

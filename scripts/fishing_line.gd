@@ -17,6 +17,12 @@ extends MeshInstance3D
 var current := PackedVector3Array()
 var previous := PackedVector3Array()
 var line_mesh := ImmediateMesh.new()
+var bobber := MeshInstance3D.new()
+# how far the end of the line is pulled under the surface
+var dip := 0.0
+# FishingSystem turns this off while it controls the line length
+var manual_reel := true
+@onready var rest_length := line_length
 
 @onready var rod := get_parent() as Node3D
 
@@ -31,7 +37,29 @@ func _ready() -> void:
 	mat.albedo_color = color
 	material_override = mat
 	mesh = line_mesh
-	
+
+	var ball := SphereMesh.new()
+	ball.radius = 0.06
+	ball.height = 0.12
+	var red := StandardMaterial3D.new()
+	red.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	red.albedo_color = Color(0.9, 0.15, 0.1)
+	ball.material = red
+	bobber.mesh = ball
+	bobber.visible = false
+	add_child(bobber)
+
+	reset_line()
+	Global.fishing_line = self
+
+func hook_position() -> Vector3:
+	return current[segment_count]
+
+func retract() -> void:
+	line_length = rest_length
+	dip = 0.0
+	manual_reel = true
+	bobber.visible = false
 	reset_line()
 
 func reset_line() -> void:
@@ -49,22 +77,18 @@ func cast() -> void:
 	var velocity := forward.normalized() * cast_speed + Vector3.UP * cast_lift
 	var step := 1.0 / Engine.physics_ticks_per_second
 	line_length = cast_length
+	bobber.visible = true
 	for i in range(1,current.size()):
 		previous[i] = current[i] - velocity * step * i / segment_count
 
-
-func _unhandled_input(event: InputEvent) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		return
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		cast()
 
 func _physics_process(delta: float) -> void:
 	var tip := rod.to_global(tip_offset)
 	if tip.distance_to(current[0]) > 3.0:
 		reset_line()
 	var reel := Input.get_axis("down","up")
-	line_length = clampf(line_length + reel * reel_speed * delta, min_length, max_length)
+	if manual_reel:
+		line_length = clampf(line_length + reel * reel_speed * delta, min_length, max_length)
 	for i in range(1,current.size()):
 		var velocity := (current[i] - previous[i]) * damping
 		previous[i] = current[i]
@@ -91,6 +115,9 @@ func _physics_process(delta: float) -> void:
 				p.y = surface
 				current[i] = p
 				previous[i] = previous[i].lerp(p,0.2)
+				if i == segment_count and dip > 0.0:
+					current[i].y = surface - dip
+	bobber.position = current[segment_count]
 	_draw_line()
 
 func _draw_line() -> void:
