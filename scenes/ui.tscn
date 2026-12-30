@@ -31,6 +31,12 @@
 [ext_resource type="Texture2D" uid="uid://bgfd22tj2hcds" path="res://assets/stolenAssets/log-on-a1c156bc.webp" id="25_gglip"]
 [ext_resource type="Texture2D" uid="uid://bgqhx62tb7kex" path="res://assets/stolenAssets/casette.webp" id="26_0tsab"]
 [ext_resource type="Texture2D" uid="uid://dawidbvcg12h" path="res://assets/stolenAssets/10-30-2026-1135-0001.png" id="26_wquew"]
+[ext_resource type="Texture2D" uid="uid://tfqlefdx88dk" path="res://assets/fishingMeterOver.png" id="32_3vrs6"]
+[ext_resource type="Texture2D" uid="uid://xilcw3ttyvmk" path="res://assets/fishingMeterUnder.png" id="33_ukrhx"]
+[ext_resource type="Texture2D" uid="uid://cmb44akbay0p2" path="res://assets/fishingBar.png" id="34_ukrhx"]
+[ext_resource type="Script" uid="uid://cweedx31jfgdv" path="res://scripts/fishingWater.gd" id="35_5ls34"]
+[ext_resource type="Texture2D" uid="uid://c4j4amselmtde" path="res://assets/stolenAssets/tbh.webp" id="36_fsl8s"]
+[ext_resource type="Script" uid="uid://dgtch6oglfy8o" path="res://scripts/moveWithMouse.gd" id="37_x4rqp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
 bg_color = Color(0, 0, 0, 1)
@@ -1693,6 +1699,7 @@ expand_mode = 2
 stretch_mode = 5
 
 [node name="SillyPeople" type="Control" parent="." unique_id=1223258462]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -1759,6 +1766,44 @@ rotation = 0.2565634
 pivot_offset = Vector2(32, 32)
 texture = ExtResource("26_0tsab")
 stretch_mode = 4
+
+[node name="SideBars" type="MarginContainer" parent="." unique_id=98832348]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("17_rlppe")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="SideBars" unique_id=624542719]
+custom_minimum_size = Vector2(128, 256)
+layout_mode = 2
+value = 44.0
+fill_mode = 3
+nine_patch_stretch = true
+texture_over = ExtResource("32_3vrs6")
+texture_progress = ExtResource("33_ukrhx")
+
+[node name="Fishing" type="Node2D" parent="SideBars" unique_id=1157500104]
+
+[node name="Bottle" type="Sprite2D" parent="SideBars/Fishing" unique_id=601233388 node_paths=PackedStringArray("fish")]
+position = Vector2(-913, 148)
+scale = Vector2(4, 4)
+texture = ExtResource("34_ukrhx")
+script = ExtResource("35_5ls34")
+fish = NodePath("../Fish")
+fill = 0.25
+
+[node name="Fish" type="Sprite2D" parent="SideBars/Fishing" unique_id=1833800449]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("36_fsl8s")
+script = ExtResource("37_x4rqp")
 
 [connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Inventory" to="." method="_on_inventory_pressed"]
 [connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Options" to="." method="_on_options_pressed"]
