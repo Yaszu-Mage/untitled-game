@@ -64,7 +64,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			State.BITE:
 				start_reeling()
 func _physics_process(delta: float) -> void:
-
 	_prompt_time -= delta
 	if _prompt_time <= 0.0 and state in [State.IDLE, State.CASTING, State.WAITING]:
 		_prompt.text = ""
