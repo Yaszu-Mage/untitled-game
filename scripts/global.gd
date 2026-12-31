@@ -20,6 +20,8 @@ var player : Node3D
 var playerIsinBoat = false
 var fishing_line : MeshInstance3D
 signal throwHook
+var canFish = false
+signal equip
 enum validChatTypes {
 	Normal,
 	Kit,
@@ -32,6 +34,7 @@ func _ready() -> void:
 	#queueWords("I look up, the sun is shining the same way it did the day I killed mother", "Meursault","normal","normal")
 	#queueWords("Existence is unbearably discomforting,", "Meursault","kit","kit")
 	#queueWords("Freedom terrifying, definitions arbitrary and fragile", "Meursault","normal","normal")
+	equip.emit("none")
 var isDead = false
 func checkDeath(health):
 	

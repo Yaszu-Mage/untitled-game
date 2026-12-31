@@ -154,6 +154,18 @@ func showDialog():
 	$middle/PanelContainer.visible = true
 	
 var hasDialogFinished = 0
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("openTools"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		$ping/Pingbar.visible = true
+		$ping/AnimationPlayer.play("on")
+	if event.is_action_released("openTools"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		$ping/AnimationPlayer.play("off")
+		await $ping/AnimationPlayer.animation_finished
+		$ping/Pingbar.visible = false
+
 func hideDialog():
 	$middle.visible = false
 	$middle/Portrait.visible = false
@@ -236,3 +248,8 @@ func _on_options_pressed() -> void:
 		popUpWindow(options)
 	elif isHidden(options):
 		popUpWindow(options)
+
+
+
+func _on_fishing_pressed() -> void:
+	Global.equip.emit("fishingrod")
