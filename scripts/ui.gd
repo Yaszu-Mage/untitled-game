@@ -42,6 +42,8 @@ func updateHealth(health):
 @onready var textBox : RichTextLabel = $middle/PanelContainer/HBoxContainer/RichTextLabel
 @onready var nameBox : RichTextLabel =  $middle/PanelContainer/HBoxContainer/Name
 @onready var portrait: TextureRect = $middle/Portrait
+@onready var pingSystemParent = $ping
+
 var textCooldown : float = 0.05
 var punctuationCooldown : float = 0.05
 var punctuation = [",",".","?","!","-",";"]

@@ -40,6 +40,8 @@
 [ext_resource type="Script" uid="uid://b6wtml0fbnhjg" path="res://scripts/fishing_system.gd" id="38_6bb67"]
 [ext_resource type="Script" uid="uid://caltm87vvbjkj" path="res://scripts/fish.gd" id="39_mgb8n"]
 [ext_resource type="Texture2D" uid="uid://j4pdtkns4pc7" path="res://assets/stupidFish.png" id="40_y6fpy"]
+[ext_resource type="Texture2D" uid="uid://caprdpiirbkbo" path="res://assets/pingCircle.png" id="41_phcun"]
+[ext_resource type="PackedScene" uid="uid://bj5r8njfhc8d2" path="res://scenes/preview_3d_item.tscn" id="42_7crvc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
 bg_color = Color(0, 0, 0, 1)
@@ -185,6 +187,41 @@ script = ExtResource("39_mgb8n")
 texture = ExtResource("40_y6fpy")
 weight = 30.0
 metadata/_custom_type_script = "uid://caltm87vvbjkj"
+
+[sub_resource type="Animation" id="Animation_phcun"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pingbar:value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_7crvc"]
+resource_name = "on"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pingbar:value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 100, -0.16666667, -16.666668, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wibvp"]
+_data = {
+&"RESET": SubResource("Animation_phcun"),
+&"on": SubResource("Animation_7crvc")
+}
 
 [node name="UI" type="Control" unique_id=102047385]
 layout_mode = 3
@@ -1821,6 +1858,33 @@ script = ExtResource("38_6bb67")
 activeFish = Array[ExtResource("39_mgb8n")]([SubResource("Resource_mgb8n")])
 meter = NodePath("../../TextureProgressBar")
 bottle = NodePath("../Bottle")
+
+[node name="ping" type="MarginContainer" parent="." unique_id=140052918]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pingbar" type="TextureProgressBar" parent="ping" unique_id=1544010185]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 2
+fill_mode = 8
+nine_patch_stretch = true
+texture_progress = ExtResource("41_phcun")
+
+[node name="Preview3DItem" parent="ping/Pingbar" unique_id=2006676554 instance=ExtResource("42_7crvc")]
+layout_mode = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ping" unique_id=1015247841]
+libraries/ = SubResource("AnimationLibrary_wibvp")
 
 [connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Inventory" to="." method="_on_inventory_pressed"]
 [connection signal="pressed" from="fullBox/Buttons/HBoxContainer/Options" to="." method="_on_options_pressed"]
