@@ -49,7 +49,7 @@ func _ready() -> void:
 	_show_reel_ui(false)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or Global.isDead:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or Global.isDead or not Global.canFish:
 		return
 	if not (event is InputEventMouseButton and event.pressed) or Global.fishing_line == null:
 		return
@@ -64,12 +64,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			State.BITE:
 				start_reeling()
 func _physics_process(delta: float) -> void:
+
 	_prompt_time -= delta
 	if _prompt_time <= 0.0 and state in [State.IDLE, State.CASTING, State.WAITING]:
 		_prompt.text = ""
 	if state == State.IDLE:
 		return
-	if Global.isDead or not is_instance_valid(Global.fishing_line):
+	if Global.isDead or not is_instance_valid(Global.fishing_line) or not Global.canFish:
 		_stop("")
 		return
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:

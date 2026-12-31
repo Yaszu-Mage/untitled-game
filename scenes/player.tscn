@@ -632,6 +632,7 @@ far = 300.0
 
 [node name="fishingRod" type="Node3D" parent="cambod" unique_id=537431336]
 transform = Transform3D(-0.1, -4.6327013e-09, -7.4138717e-09, 0, 0.08480481, -0.052991927, 8.742278e-09, -0.052991927, -0.08480481, 0.465, -0.83, -0.92)
+visible = false
 
 [node name="Cylinder" type="MeshInstance3D" parent="cambod/fishingRod" unique_id=1682936880]
 mesh = SubResource("ArrayMesh_71uu2")

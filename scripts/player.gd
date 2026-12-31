@@ -56,6 +56,16 @@ func _ready():
 	var env := get_world_3d().environment
 	env.fog_depth_begin = camera.far * 0.4
 	env.fog_depth_end = camera.far * 0.9
+	Global.equip.connect(equip)
+	
+@onready var fishing_rod: Node3D = $cambod/fishingRod
+
+func equip(val : String):
+	var what = val.to_lower()
+	match what:
+		"fishingrod":
+			Global.canFish = not fishing_rod.visible
+			fishing_rod.visible = not fishing_rod.visible
 var disabled = false
 var holdPosition = Vector3.ZERO
 var holdNode
