@@ -16,6 +16,7 @@ func _ready() -> void:
 	Global.healthChanged.connect(updateHealth)
 	Global.death.connect(death)
 	Global.openMenu.connect(openMenu)
+	constructInventory()
 @onready var chat_interaction: Node3D = $ChatInteraction
 
 func openMenu():
@@ -253,3 +254,38 @@ func _on_options_pressed() -> void:
 
 func _on_fishing_pressed() -> void:
 	Global.equip.emit("fishingrod")
+
+
+@onready var item_list: GridContainer = $fullBox/MarginContainer/Panel/Inventory/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CenterContainer/ItemList
+func constructInventory():
+	for child in item_list.get_children():
+		if child is VBoxContainer and child.name.is_valid_int():
+			literalInventory.append(child)
+	literalInventory.sort_custom(func (a,b): return int(a.name) < int(b.name))
+	print(literalInventory)
+	clearInventory()
+var literalInventory : Array[VBoxContainer] = []
+
+func clearInventory():
+	Global.inventory = []
+	for slot in literalInventory:
+		clearSlot(slot)
+
+func setSlot(slotnum : int, itm : item):
+	var slot = literalInventory.get(slotnum)
+	var icon : TextureRect = slot.get_node("backdrop").get_node("Container").get_node("Item")
+	var text : RichTextLabel = slot.get_node("Name")
+	text.text = itm.name
+	icon.texture = itm.texture
+	
+func clearSlot(slot : VBoxContainer):
+	var icon : TextureRect = slot.get_node("backdrop").get_node("Container").get_node("Item")
+	var text : RichTextLabel = slot.get_node("Name")
+	text.text = ""
+	icon.texture = null
+func updateInventory():
+	if Global.inventory == []:
+		clearInventory()
+	for itm in Global.inventory.size():
+		var itemInstance : item = Global.inventory.get(itm)
+		setSlot(itm,itemInstance)

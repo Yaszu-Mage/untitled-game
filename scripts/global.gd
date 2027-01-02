@@ -5,6 +5,7 @@ var cameraPivot
 signal saySomething
 signal hideDialog
 var health = 100
+var activeFish : Array[fish] = []
 var conversationActive : bool = false
 var hasInteractedInWater : bool = false
 var names : Array = []
@@ -12,6 +13,7 @@ var names : Array = []
 signal healthChanged
 signal death
 var conversation : Array = []
+var inventory : Array[item]  = []
 var fonts : Array = []
 var sounds : Array = []
 var profiles : Array = []
@@ -21,12 +23,16 @@ var playerIsinBoat = false
 var fishing_line : MeshInstance3D
 signal throwHook
 var canFish = false
+signal fishing_fishined(caught : bool)
 signal equip
 enum validChatTypes {
 	Normal,
 	Kit,
 	Carmen
 }
+
+var rand = RandomNumberGenerator.new()
+
 
 func _ready() -> void:
 	healthChanged.connect(checkDeath)
@@ -35,6 +41,21 @@ func _ready() -> void:
 	#queueWords("Existence is unbearably discomforting,", "Meursault","kit","kit")
 	#queueWords("Freedom terrifying, definitions arbitrary and fragile", "Meursault","normal","normal")
 	equip.emit("none")
+	fishing_fishined.connect(finishedFishing)
+	constructWeights()
+
+
+func constructWeights():
+	#fish
+	for fish in activeFish:
+		pass
+
+func finishedFishing(caught : bool):
+	if caught:
+		print("caught!")
+		
+		
+
 var isDead = false
 func checkDeath(health):
 	

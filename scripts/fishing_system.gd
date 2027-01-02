@@ -2,7 +2,7 @@ extends Node
 
 
 signal bite
-signal fishing_fishined(caught : bool)
+
 
 enum State {IDLE, CASTING, WAITING, BITE, REELING}
 
@@ -47,6 +47,7 @@ func _ready() -> void:
 	_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_prompt)
 	_show_reel_ui(false)
+	Global.activeFish = activeFish
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or Global.isDead or not Global.canFish:
@@ -183,7 +184,7 @@ func _stop(message : String, caught : Variant = null) -> void:
 	_show_reel_ui(false)
 	_say(message)
 	if caught != null:
-		fishing_fishined.emit(caught)
+		Global.fishing_fishined.emit(caught)
 
 func _show_reel_ui(shown : bool):
 	meter.visible = shown
